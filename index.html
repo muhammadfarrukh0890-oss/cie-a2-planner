@@ -1,0 +1,3701 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-textsize="standard" data-font="standard" data-motion="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CIE A2 Planner — Physics 9702, Maths 9709 &amp; CS 9618</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & ACCESSIBILITY THEMES
+       ===================================================================== */
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-atkinson: 'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-active: var(--font-sans);
+
+      /* Light Theme (Default) */
+      --bg: #F4F6FA;
+      --surface: #FFFFFF;
+      --surface-alt: #EEF2F7;
+      --surface-hover: #E6ECF4;
+      --border: #CBD5E1;
+      --border-strong: #94A3B8;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --text-inverse: #FFFFFF;
+
+      --accent: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --accent-soft: #DBEAFE;
+
+      /* Subject & Block Semantic Colors (Paired with badges + SVG icons) */
+      --phy: #1D4ED8;
+      --phy-bg: #EFF6FF;
+      --phy-border: #93C5FD;
+      --phy-text: #1E3A8A;
+
+      --mat: #047857;
+      --mat-bg: #ECFDF5;
+      --mat-border: #6EE7B7;
+      --mat-text: #064E3B;
+
+      --cs: #6D28D9;
+      --cs-bg: #F5F3FF;
+      --cs-border: #C4B5FD;
+      --cs-text: #4C1D95;
+
+      --brk: #B45309;
+      --brk-bg: #FFFBEB;
+      --brk-border: #F59E0B;
+      --brk-text: #78350F;
+
+      --busy: #334155;
+      --busy-bg: #E2E8F0;
+      --busy-border: #64748B;
+      --busy-text: #0F172A;
+      --busy-stripe: rgba(51, 65, 85, 0.14);
+
+      --exam-tint: #FEF3C7;
+      --exam-border: #D97706;
+      --exam-text: #78350F;
+
+      --danger: #B91C1C;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FCA5A5;
+      --success: #047857;
+      --success-bg: #ECFDF5;
+
+      --focus-ring: #1D4ED8;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.09);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.18);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+
+      --base-size: 16px;
+      --transition: 160ms ease;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-alt: #1E293B;
+      --surface-hover: #273449;
+      --border: #334155;
+      --border-strong: #475569;
+      --text: #F1F5F9;
+      --text-muted: #CBD5E1;
+      --text-inverse: #0F172A;
+
+      --accent: #60A5FA;
+      --accent-hover: #93C5FD;
+      --accent-soft: #1E3A5F;
+
+      --phy: #60A5FA;
+      --phy-bg: #172554;
+      --phy-border: #3B82F6;
+      --phy-text: #DBEAFE;
+
+      --mat: #34D399;
+      --mat-bg: #064E3B;
+      --mat-border: #10B981;
+      --mat-text: #D1FAE5;
+
+      --cs: #A78BFA;
+      --cs-bg: #2E1065;
+      --cs-border: #8B5CF6;
+      --cs-text: #EDE9FE;
+
+      --brk: #FBBF24;
+      --brk-bg: #451A03;
+      --brk-border: #F59E0B;
+      --brk-text: #FEF3C7;
+
+      --busy: #CBD5E1;
+      --busy-bg: #1E293B;
+      --busy-border: #64748B;
+      --busy-text: #F1F5F9;
+      --busy-stripe: rgba(148, 163, 184, 0.16);
+
+      --exam-tint: #422006;
+      --exam-border: #F59E0B;
+      --exam-text: #FDE68A;
+
+      --danger: #F87171;
+      --danger-bg: #450A0A;
+      --danger-border: #EF4444;
+      --success: #34D399;
+      --success-bg: #064E3B;
+
+      --focus-ring: #93C5FD;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.6);
+    }
+
+    html[data-theme="high-contrast"] {
+      --bg: #000000;
+      --surface: #000000;
+      --surface-alt: #141414;
+      --surface-hover: #242424;
+      --border: #FFFFFF;
+      --border-strong: #FFFFFF;
+      --text: #FFFFFF;
+      --text-muted: #F5F5F5;
+      --text-inverse: #000000;
+
+      --accent: #FFFF00;
+      --accent-hover: #FFE600;
+      --accent-soft: #262600;
+
+      --phy: #7CC4FF;
+      --phy-bg: #001A33;
+      --phy-border: #7CC4FF;
+      --phy-text: #FFFFFF;
+
+      --mat: #5EFFB0;
+      --mat-bg: #002614;
+      --mat-border: #5EFFB0;
+      --mat-text: #FFFFFF;
+
+      --cs: #E0B3FF;
+      --cs-bg: #220033;
+      --cs-border: #E0B3FF;
+      --cs-text: #FFFFFF;
+
+      --brk: #FFD24D;
+      --brk-bg: #2A1D00;
+      --brk-border: #FFD24D;
+      --brk-text: #FFFFFF;
+
+      --busy: #FFFFFF;
+      --busy-bg: #1A1A1A;
+      --busy-border: #FFFFFF;
+      --busy-text: #FFFFFF;
+      --busy-stripe: rgba(255, 255, 255, 0.2);
+
+      --exam-tint: #2B2400;
+      --exam-border: #FFFF00;
+      --exam-text: #FFFF00;
+
+      --danger: #FF8080;
+      --danger-bg: #330000;
+      --danger-border: #FF8080;
+      --success: #5EFFB0;
+      --success-bg: #002614;
+
+      --focus-ring: #FFFF00;
+      --shadow-sm: none;
+      --shadow-md: none;
+      --shadow-lg: none;
+    }
+
+    html[data-textsize="large"] { --base-size: 18px; }
+    html[data-textsize="xlarge"] { --base-size: 20px; }
+    html[data-font="atkinson"] { --font-active: var(--font-atkinson); }
+    html[data-motion="reduced"] { --transition: 0ms; }
+    @media (prefers-reduced-motion: reduce) {
+      html:not([data-motion="normal"]) { --transition: 0ms; }
+    }
+
+    /* =====================================================================
+       2. RESET & BASE TYPOGRAPHY
+       ===================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: var(--base-size); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-active);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, p { margin: 0; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { cursor: pointer; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 1rem;
+      z-index: 9999;
+      background: var(--accent);
+      color: var(--text-inverse);
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: var(--shadow-md);
+    }
+    .skip-link:focus { top: 0.75rem; }
+
+    /* =====================================================================
+       3. HEADER & NAVIGATION
+       ===================================================================== */
+    .app-header {
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand-mark {
+      width: 42px; height: 42px;
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: var(--text-inverse);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .countdown-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.9rem;
+      min-height: 44px;
+      background: var(--exam-tint);
+      border: 1.5px solid var(--exam-border);
+      color: var(--exam-text);
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .countdown-pill strong { font-size: 0.95rem; }
+
+    /* Tabs */
+    .tab-nav {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .tab-list {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      display: flex;
+      gap: 0.25rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 48px;
+      padding: 0.65rem 1rem;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: color var(--transition), border-color var(--transition), background var(--transition);
+    }
+    .tab-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .tab-btn[aria-selected="true"] {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Main Container */
+    .main-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 1.25rem;
+    }
+    .tab-panel[hidden] { display: none !important; }
+
+    /* =====================================================================
+       4. BUTTONS, BADGES & CONTROLS
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--text-inverse);
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+    .btn-danger:hover { filter: brightness(0.95); }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.82rem;
+    }
+    .btn-icon {
+      min-width: 44px;
+      padding: 0.45rem;
+    }
+    .icon { width: 1.05em; height: 1.05em; flex-shrink: 0; vertical-align: middle; }
+    .icon-sm { width: 0.9em; height: 0.9em; flex-shrink: 0; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      border: 1.5px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-phy { background: var(--phy-bg); color: var(--phy-text); border-color: var(--phy-border); }
+    .badge-mat { background: var(--mat-bg); color: var(--mat-text); border-color: var(--mat-border); }
+    .badge-cs  { background: var(--cs-bg);  color: var(--cs-text);  border-color: var(--cs-border); }
+    .badge-brk { background: var(--brk-bg); color: var(--brk-text); border-color: var(--brk-border); border-style: dashed; }
+    .badge-busy {
+      background-color: var(--busy-bg);
+      background-image: repeating-linear-gradient(-45deg, transparent, transparent 4px, var(--busy-stripe) 4px, var(--busy-stripe) 8px);
+      color: var(--busy-text);
+      border-color: var(--busy-border);
+    }
+    .badge-paper {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border-color: var(--border);
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .field label, .field legend {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .input, .select, .textarea {
+      min-height: 44px;
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      width: 100%;
+    }
+    .textarea { min-height: 76px; resize: vertical; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .chip {
+      min-height: 36px;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .chip:hover { background: var(--surface-alt); }
+    .chip[aria-pressed="true"], .chip.active {
+      background: var(--accent);
+      color: var(--text-inverse);
+      border-color: var(--accent);
+    }
+
+    /* =====================================================================
+       5. ACCESSIBILITY POPOVER
+       ===================================================================== */
+    .a11y-anchor { position: relative; }
+    .a11y-popover {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: min(320px, 92vw);
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      padding: 1rem;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .a11y-popover[hidden] { display: none; }
+    .a11y-group-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+    .shortcut-list {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 0.65rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.3rem 0.65rem;
+      align-items: center;
+    }
+    kbd {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 5px;
+      padding: 0.08rem 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text);
+    }
+
+    /* =====================================================================
+       6. CALENDAR TAB
+       ===================================================================== */
+    .cal-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (max-width: 1080px) {
+      .cal-layout { grid-template-columns: 1fr; }
+    }
+    .cal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .cal-nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .cal-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 0.85rem;
+    }
+    .cal-grid-wrap {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      background: var(--surface-alt);
+      border-bottom: 1.5px solid var(--border);
+    }
+    .cal-weekday {
+      padding: 0.55rem 0.35rem;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+    .cal-cell {
+      min-height: 112px;
+      padding: 0.4rem;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      vertical-align: top;
+      position: relative;
+      border-top: none;
+      border-left: none;
+      transition: background var(--transition);
+    }
+    .cal-cell:nth-child(7n) { border-right: none; }
+    .cal-cell:hover { background: var(--surface-alt); }
+    .cal-cell.is-empty {
+      background: var(--surface-alt);
+      opacity: 0.5;
+      cursor: default;
+    }
+    .cal-cell.is-exam-window {
+      background: color-mix(in srgb, var(--exam-tint) 42%, var(--surface));
+    }
+    .cal-cell.is-selected {
+      box-shadow: inset 0 0 0 2.5px var(--accent);
+      background: color-mix(in srgb, var(--accent-soft) 45%, var(--surface));
+    }
+    .cal-cell-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.2rem;
+    }
+    .cal-day-num {
+      font-size: 0.85rem;
+      font-weight: 700;
+      width: 26px; height: 26px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 50%;
+    }
+    .cal-cell.is-today .cal-day-num {
+      background: var(--accent);
+      color: var(--text-inverse);
+      font-weight: 800;
+    }
+    .cal-hours {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 0.08rem 0.35rem;
+      border-radius: var(--radius-pill);
+    }
+    .cal-exam-tag {
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: var(--exam-text);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .cal-pinned-exam {
+      font-size: 0.65rem;
+      font-weight: 800;
+      background: var(--exam-tint);
+      border: 1.5px solid var(--exam-border);
+      color: var(--exam-text);
+      border-radius: 5px;
+      padding: 0.1rem 0.28rem;
+      line-height: 1.2;
+    }
+    .cal-whole-busy {
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 0.15rem 0.3rem;
+      border-radius: 5px;
+      border: 1.5px solid var(--busy-border);
+      background-color: var(--busy-bg);
+      background-image: repeating-linear-gradient(-45deg, transparent, transparent 4px, var(--busy-stripe) 4px, var(--busy-stripe) 8px);
+      color: var(--busy-text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .cal-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.22rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.14rem 0.3rem;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+    .cal-pill.is-done { opacity: 0.65; text-decoration: line-through; }
+    .cal-pill-phy { background: var(--phy-bg); color: var(--phy-text); border-color: var(--phy-border); }
+    .cal-pill-mat { background: var(--mat-bg); color: var(--mat-text); border-color: var(--mat-border); }
+    .cal-pill-cs  { background: var(--cs-bg);  color: var(--cs-text);  border-color: var(--cs-border); }
+    .cal-pill-brk { background: var(--brk-bg); color: var(--brk-text); border-color: var(--brk-border); border-style: dashed; }
+    .cal-pill-busy {
+      background-color: var(--busy-bg);
+      background-image: repeating-linear-gradient(-45deg, transparent, transparent 4px, var(--busy-stripe) 4px, var(--busy-stripe) 8px);
+      color: var(--busy-text);
+      border-color: var(--busy-border);
+    }
+    .cal-more {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: auto;
+    }
+    .cal-mobile-dots { display: none; gap: 3px; flex-wrap: wrap; margin-top: 2px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot-phy { background: var(--phy); }
+    .dot-mat { background: var(--mat); }
+    .dot-cs  { background: var(--cs); }
+    .dot-brk { background: var(--brk); }
+    .dot-busy { background: var(--busy); }
+
+    @media (max-width: 720px) {
+      .cal-cell { min-height: 64px; padding: 0.25rem; }
+      .cal-pill, .cal-whole-busy, .cal-hours, .cal-pinned-exam, .cal-exam-tag { display: none; }
+      .cal-mobile-dots { display: flex; }
+      .cal-day-num { font-size: 0.78rem; width: 22px; height: 22px; }
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.9rem;
+      margin-top: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      align-items: center;
+    }
+
+    /* Side Snapshot Panel */
+    .snapshot-panel {
+      position: sticky;
+      top: 132px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    @media (max-width: 1080px) { .snapshot-panel { position: static; } }
+    .snapshot-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .snapshot-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+    .stat-mini {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem;
+      text-align: center;
+    }
+    .stat-mini .val { font-size: 0.95rem; font-weight: 800; display: block; }
+    .stat-mini .lbl { font-size: 0.68rem; color: var(--text-muted); font-weight: 600; }
+
+    .conflict-banner {
+      background: var(--danger-bg);
+      border: 1.5px solid var(--danger-border);
+      color: var(--danger);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.45rem;
+    }
+
+    /* Item Cards */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .item-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-left-width: 5px;
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .item-card.type-phy { border-left-color: var(--phy); }
+    .item-card.type-mat { border-left-color: var(--mat); }
+    .item-card.type-cs  { border-left-color: var(--cs); }
+    .item-card.type-brk { border-left-color: var(--brk); border-style: dashed; border-left-style: solid; }
+    .item-card.type-busy {
+      border-left-color: var(--busy);
+      background-image: repeating-linear-gradient(-45deg, transparent, transparent 8px, var(--busy-stripe) 8px, var(--busy-stripe) 16px);
+    }
+    .item-card.is-done { opacity: 0.72; }
+    .item-card.is-done .item-title { text-decoration: line-through; }
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .item-title { font-weight: 700; font-size: 0.92rem; line-height: 1.3; }
+    .item-meta { font-size: 0.78rem; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 0.35rem 0.6rem; align-items: center; }
+    .item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+      margin-top: 0.15rem;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      background: var(--surface-alt);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    /* =====================================================================
+       7. DAY VIEW TAB
+       ===================================================================== */
+    .day-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .day-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    @media (max-width: 680px) { .day-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .metric-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+    }
+    .metric-card .val { font-size: 1.35rem; font-weight: 800; line-height: 1.2; }
+    .metric-card .lbl { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+
+    .allday-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      padding: 0.65rem 0.85rem;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      align-items: center;
+    }
+    .timeline-shell {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .timeline-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+    }
+    .timeline-hours {
+      border-right: 1.5px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .timeline-hour-label {
+      height: 60px;
+      padding: 0.2rem 0.45rem 0 0;
+      text-align: right;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .timeline-canvas {
+      position: relative;
+    }
+    .timeline-slot {
+      height: 60px;
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      display: block;
+      text-align: left;
+      padding: 0 0.75rem;
+      color: transparent;
+      font-size: 0.75rem;
+      transition: background var(--transition), color var(--transition);
+    }
+    .timeline-slot:hover {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+    .timeline-event {
+      position: absolute;
+      border-radius: var(--radius-sm);
+      padding: 0.35rem 0.55rem;
+      border: 1.5px solid;
+      overflow: hidden;
+      font-size: 0.78rem;
+      line-height: 1.25;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      box-shadow: var(--shadow-sm);
+      z-index: 2;
+    }
+    .timeline-event:hover { z-index: 10; filter: brightness(0.97); }
+    .timeline-event.type-phy { background: var(--phy-bg); border-color: var(--phy-border); color: var(--phy-text); }
+    .timeline-event.type-mat { background: var(--mat-bg); border-color: var(--mat-border); color: var(--mat-text); }
+    .timeline-event.type-cs  { background: var(--cs-bg);  border-color: var(--cs-border);  color: var(--cs-text); }
+    .timeline-event.type-brk { background: var(--brk-bg); border-color: var(--brk-border); color: var(--brk-text); border-style: dashed; }
+    .timeline-event.type-busy {
+      background-color: var(--busy-bg);
+      background-image: repeating-linear-gradient(-45deg, transparent, transparent 6px, var(--busy-stripe) 6px, var(--busy-stripe) 12px);
+      border-color: var(--busy-border);
+      color: var(--busy-text);
+    }
+    .timeline-event.has-conflict {
+      outline: 2.5px solid var(--danger);
+      outline-offset: -1px;
+    }
+
+    /* =====================================================================
+       8. SYLLABUSES TAB
+       ===================================================================== */
+    .syl-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .syl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      justify-content: space-between;
+    }
+    .maths-paper-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--mat-bg);
+      border: 1.5px solid var(--mat-border);
+      color: var(--mat-text);
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+    }
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 36px;
+    }
+    .check-label input[type="checkbox"] {
+      width: 18px; height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .syl-subject-section { margin-bottom: 1.5rem; }
+    .syl-subject-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .topic-acc {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 0.65rem;
+      overflow: hidden;
+    }
+    .topic-acc-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+      background: var(--surface);
+    }
+    .topic-acc-btn {
+      flex: 1;
+      min-width: 220px;
+      min-height: 48px;
+      border: none;
+      background: transparent;
+      text-align: left;
+      padding: 0.55rem 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+    .topic-acc-btn:hover { background: var(--surface-alt); border-radius: var(--radius-sm); }
+    .topic-chevron { transition: transform var(--transition); flex-shrink: 0; }
+    .topic-acc-btn[aria-expanded="true"] .topic-chevron { transform: rotate(90deg); }
+    .topic-acc-body {
+      border-top: 1.5px solid var(--border);
+      padding: 0.5rem 0.85rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      background: var(--bg);
+    }
+    .topic-acc-body[hidden] { display: none; }
+
+    .subtopic-row {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.85rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .subtopic-row { grid-template-columns: 1fr; }
+    }
+    .subtopic-title { font-weight: 700; font-size: 0.92rem; }
+    .subtopic-desc { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.15rem; }
+    .subtopic-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .status-select {
+      min-height: 36px;
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex;
+    }
+    .pb-conf { background: var(--success); height: 100%; }
+    .pb-prog { background: var(--accent); height: 100%; }
+    .pb-rev  { background: var(--brk); height: 100%; }
+
+    .syl-footnote {
+      margin-top: 1.5rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--border-strong);
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+    }
+
+    /* =====================================================================
+       9. PROGRESS & DATA TAB
+       ===================================================================== */
+    .prog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 960px) { .prog-grid { grid-template-columns: 1fr; } }
+    .prog-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    @media (max-width: 900px) { .prog-split { grid-template-columns: 1fr; } }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+    .stat-row strong { color: var(--text); }
+
+    /* =====================================================================
+       10. MODALS / DIALOGS & TOAST
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+      overflow-y: auto;
+    }
+    .modal-backdrop[hidden] { display: none; }
+    .modal {
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 620px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-sm { max-width: 440px; }
+    .modal-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .modal-header h2 { font-size: 1.15rem; font-weight: 800; }
+    .modal-body {
+      padding: 1rem 1.25rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .modal-footer {
+      padding: 0.85rem 1.25rem;
+      border-top: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .subtopic-checklist {
+      max-height: 190px;
+      overflow-y: auto;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.4rem 0.65rem;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .dow-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.3rem;
+    }
+    .dow-btn {
+      min-height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .dow-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--text-inverse);
+      border-color: var(--accent);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--text);
+      color: var(--text-inverse);
+      padding: 0.75rem 1.1rem;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      font-weight: 600;
+      font-size: 0.9rem;
+      z-index: 200;
+      max-width: min(380px, 90vw);
+    }
+    .toast[hidden] { display: none; }
+
+    /* =====================================================================
+       11. PRINT STYLES
+       ===================================================================== */
+    @media print {
+      .app-header .header-actions, .tab-nav, .cal-toolbar, .cal-filter-row,
+      .snapshot-actions, .btn, .toast, .modal-backdrop, .skip-link {
+        display: none !important;
+      }
+      body { background: #fff !important; color: #000 !important; font-size: 11pt; }
+      .main-wrap { padding: 0; max-width: 100%; }
+      .cal-layout { grid-template-columns: 1fr; }
+      .card, .cal-grid-wrap { border: 1px solid #000 !important; box-shadow: none !important; }
+      .cal-cell { min-height: 72px; border-color: #666 !important; }
+      .cal-pill { border: 1px solid #333 !important; color: #000 !important; background: #fff !important; }
+      .app-header { position: static; border-bottom: 2px solid #000; }
+    }
+  </style>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+<meta name="theme-color" content="#1d4ed8">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- =================================================================
+       HEADER & NAVIGATION
+       ================================================================= -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">A2</div>
+        <div>
+          <h1>CIE A2 Planner</h1>
+          <p class="brand-sub">Physics 9702 &middot; Maths 9709 &middot; CS 9618 &mdash; May/June 2027</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div id="countdown-pill" class="countdown-pill" aria-live="polite">
+          <span aria-hidden="true">📅</span>
+          <span><strong id="countdown-days">122</strong> <span id="countdown-label">Days to May 2027</span></span>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-sm" id="btn-header-add-task">+ Add Task</button>
+        <button type="button" class="btn btn-sm" id="btn-header-add-block">+ Break / Busy</button>
+
+        <div class="a11y-anchor">
+          <button type="button" class="btn btn-sm" id="btn-a11y-toggle" aria-expanded="false" aria-controls="a11y-popover">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="4.5" r="2"/><path d="M4 9h16M12 9v5m0 0-3 6m3-6 3 6"/>
+            </svg>
+            Accessibility
+          </button>
+          <div id="a11y-popover" class="a11y-popover" role="region" aria-label="Accessibility Controls" hidden>
+            <div>
+              <span class="a11y-group-label">Theme</span>
+              <div class="chip-row" role="group" aria-label="Color theme">
+                <button type="button" class="chip" data-set-theme="light">Light</button>
+                <button type="button" class="chip" data-set-theme="dark">Dark</button>
+                <button type="button" class="chip" data-set-theme="high-contrast">High Contrast</button>
+              </div>
+            </div>
+            <div>
+              <span class="a11y-group-label">Text Size</span>
+              <div class="chip-row" role="group" aria-label="Text size">
+                <button type="button" class="chip" data-set-size="standard">100%</button>
+                <button type="button" class="chip" data-set-size="large">112%</button>
+                <button type="button" class="chip" data-set-size="xlarge">125%</button>
+              </div>
+            </div>
+            <div>
+              <span class="a11y-group-label">Font Family</span>
+              <div class="chip-row" role="group" aria-label="Font family">
+                <button type="button" class="chip" data-set-font="standard">Standard (Inter)</button>
+                <button type="button" class="chip" data-set-font="atkinson">Atkinson Hyperlegible</button>
+              </div>
+            </div>
+            <div>
+              <label class="check-label">
+                <input type="checkbox" id="toggle-reduce-motion">
+                Reduce motion
+              </label>
+            </div>
+            <div class="shortcut-list">
+              <kbd>N</kbd><span>New study task</span>
+              <kbd>T</kbd><span>Jump to Today (Dec 30, 2026)</span>
+              <kbd>1–4</kbd><span>Switch tabs</span>
+              <kbd>Esc</kbd><span>Close dialog / popover</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="tab-nav" aria-label="Main sections">
+      <div class="tab-list" role="tablist" aria-label="Planner views">
+        <button type="button" class="tab-btn" role="tab" id="tab-calendar" aria-selected="true" aria-controls="panel-calendar" tabindex="0">Calendar</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-day" aria-selected="false" aria-controls="panel-day" tabindex="-1">Day View</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-syllabuses" aria-selected="false" aria-controls="panel-syllabuses" tabindex="-1">Syllabuses</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-progress" aria-selected="false" aria-controls="panel-progress" tabindex="-1">Progress &amp; Data</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =================================================================
+       MAIN CONTENT
+       ================================================================= -->
+  <main id="main-content" class="main-wrap" tabindex="-1">
+
+    <!-- TAB 1: CALENDAR -->
+    <section id="panel-calendar" class="tab-panel" role="tabpanel" aria-labelledby="tab-calendar">
+      <div class="cal-layout">
+        <div>
+          <div class="cal-toolbar">
+            <div class="cal-nav-group">
+              <button type="button" class="btn btn-icon" id="btn-prev-month" aria-label="Previous month">&larr;</button>
+              <label for="select-month" class="sr-only">Select month</label>
+              <select id="select-month" class="select" style="width:auto; min-width: 170px; font-weight:700;"></select>
+              <button type="button" class="btn btn-icon" id="btn-next-month" aria-label="Next month">&rarr;</button>
+              <button type="button" class="btn btn-sm" id="btn-jump-today">Today (Dec 30, 2026)</button>
+            </div>
+            <div class="cal-nav-group">
+              <label for="input-jump-date" style="font-size:0.82rem; font-weight:700; color:var(--text-muted);">Jump to date:</label>
+              <input type="date" id="input-jump-date" class="input" min="2026-12-01" max="2027-06-30" style="width:auto;">
+            </div>
+          </div>
+
+          <div class="cal-filter-row">
+            <div class="chip-row" role="group" aria-label="Filter calendar items">
+              <button type="button" class="chip" data-cal-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="chip" data-cal-filter="PHY" aria-pressed="false">Physics</button>
+              <button type="button" class="chip" data-cal-filter="MAT" aria-pressed="false">Maths</button>
+              <button type="button" class="chip" data-cal-filter="CS" aria-pressed="false">CS</button>
+              <button type="button" class="chip" data-cal-filter="BLOCKS" aria-pressed="false">Breaks &amp; Busy</button>
+            </div>
+            <span id="cal-month-summary" style="font-size:0.82rem; color:var(--text-muted); font-weight:600;"></span>
+          </div>
+
+          <div class="cal-grid-wrap">
+            <div class="cal-weekdays" aria-hidden="true">
+              <div class="cal-weekday">Mon</div>
+              <div class="cal-weekday">Tue</div>
+              <div class="cal-weekday">Wed</div>
+              <div class="cal-weekday">Thu</div>
+              <div class="cal-weekday">Fri</div>
+              <div class="cal-weekday">Sat</div>
+              <div class="cal-weekday">Sun</div>
+            </div>
+            <div id="cal-grid" class="cal-grid" role="grid" aria-label="Monthly study calendar"></div>
+          </div>
+
+          <div class="legend" aria-label="Color and symbol legend">
+            <span class="badge badge-phy" id="legend-phy">PHY</span>
+            <span class="badge badge-mat" id="legend-mat">MAT</span>
+            <span class="badge badge-cs" id="legend-cs">CS</span>
+            <span class="badge badge-brk" id="legend-brk">BRK</span>
+            <span class="badge badge-busy" id="legend-busy">BUSY</span>
+            <span>&#9632; Shaded May 1 – Jun 15, 2027 = Exam Window</span>
+          </div>
+        </div>
+
+        <aside id="day-snapshot" class="snapshot-panel card" aria-label="Selected day snapshot"></aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: DAY VIEW -->
+    <section id="panel-day" class="tab-panel" role="tabpanel" aria-labelledby="tab-day" hidden>
+      <div class="day-toolbar card">
+        <div class="cal-nav-group">
+          <button type="button" class="btn btn-icon" id="btn-day-prev" aria-label="Previous day">&larr;</button>
+          <div>
+            <h2 id="day-view-heading" style="font-size:1.15rem; font-weight:800;">Wednesday, December 30, 2026</h2>
+            <p id="day-view-sub" style="font-size:0.8rem; color:var(--text-muted);"></p>
+          </div>
+          <button type="button" class="btn btn-icon" id="btn-day-next" aria-label="Next day">&rarr;</button>
+          <input type="date" id="day-view-picker" class="input" min="2026-12-01" max="2027-06-30" aria-label="Pick day" style="width:auto;">
+          <button type="button" class="btn btn-sm" id="btn-day-today">Today</button>
+        </div>
+        <div class="cal-nav-group">
+          <button type="button" class="btn btn-sm" id="btn-toggle-whole-busy">Mark Whole Day Busy</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-day-add-task">+ Study Task</button>
+          <button type="button" class="btn btn-sm" id="btn-day-add-block">+ Break / Busy</button>
+        </div>
+      </div>
+
+      <div id="day-metrics" class="day-metrics"></div>
+      <div id="day-conflict-area" style="margin-bottom:0.85rem;"></div>
+      <div id="day-allday-area"></div>
+
+      <div class="cal-toolbar" style="margin-bottom:0.65rem;">
+        <div class="chip-row" role="group" aria-label="Day display mode">
+          <button type="button" class="chip" id="btn-mode-timeline" aria-pressed="true">Hourly Timeline</button>
+          <button type="button" class="chip" id="btn-mode-agenda" aria-pressed="false">Agenda List</button>
+        </div>
+        <label class="check-label" id="wrap-full24">
+          <input type="checkbox" id="toggle-full24">
+          Show Full 24 Hours (00:00–24:00)
+        </label>
+      </div>
+
+      <div id="day-timeline-view" class="timeline-shell"></div>
+      <div id="day-agenda-view" hidden></div>
+    </section>
+
+    <!-- TAB 3: SYLLABUSES -->
+    <section id="panel-syllabuses" class="tab-panel" role="tabpanel" aria-labelledby="tab-syllabuses" hidden>
+      <div class="card syl-controls">
+        <div class="syl-row">
+          <div class="chip-row" role="group" aria-label="Filter by subject">
+            <button type="button" class="chip" data-syl-subj="ALL" aria-pressed="true">All Subjects</button>
+            <button type="button" class="chip" data-syl-subj="PHY" aria-pressed="false">Physics (9702)</button>
+            <button type="button" class="chip" data-syl-subj="MAT" aria-pressed="false">Maths (9709)</button>
+            <button type="button" class="chip" data-syl-subj="CS" aria-pressed="false">CS (9618)</button>
+          </div>
+          <div class="cal-nav-group">
+            <button type="button" class="btn btn-sm" id="btn-syl-expand-all">Expand All</button>
+            <button type="button" class="btn btn-sm" id="btn-syl-collapse-all">Collapse All</button>
+          </div>
+        </div>
+
+        <div class="maths-paper-bar" role="group" aria-label="Mathematics 9709 Active A2 Applied Papers">
+          <strong>Maths (9709) Active Papers:</strong>
+          <label class="check-label"><input type="checkbox" checked disabled> Paper 3: Pure Maths 3 (Core)</label>
+          <label class="check-label"><input type="checkbox" data-mat-paper="P4"> Paper 4: Mechanics</label>
+          <label class="check-label"><input type="checkbox" data-mat-paper="P5"> Paper 5: Prob &amp; Stats 1</label>
+          <label class="check-label"><input type="checkbox" data-mat-paper="P6"> Paper 6: Prob &amp; Stats 2</label>
+        </div>
+
+        <div class="syl-row">
+          <div style="flex:1; min-width:220px;">
+            <label for="syl-search" class="sr-only">Search syllabus topics and subtopics</label>
+            <input type="search" id="syl-search" class="input" placeholder="Search codes, topics, subtopics, or formulas (e.g. 17.1, complex, recursion)...">
+          </div>
+          <div style="display:flex; align-items:center; gap:0.5rem;">
+            <label for="syl-status-filter" style="font-size:0.84rem; font-weight:700;">Status:</label>
+            <select id="syl-status-filter" class="select" style="width:auto;">
+              <option value="ALL">All Statuses</option>
+              <option value="not-started">Not Started</option>
+              <option value="in-progress">In Progress</option>
+              <option value="needs-revision">Needs Revision</option>
+              <option value="confident">Confident</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="syl-content"></div>
+
+      <p class="syl-footnote">
+        Built from Cambridge International A2 syllabuses (9702, 9709, 9618). Always verify minor paper/topic updates against your official exam-year syllabus booklet.
+      </p>
+    </section>
+
+    <!-- TAB 4: PROGRESS & DATA -->
+    <section id="panel-progress" class="tab-panel" role="tabpanel" aria-labelledby="tab-progress" hidden>
+      <div id="prog-subject-cards" class="prog-grid"></div>
+
+      <div class="prog-split">
+        <div style="display:flex; flex-direction:column; gap:1.25rem;">
+          <section class="card" aria-labelledby="upcoming-heading">
+            <h2 id="upcoming-heading" style="font-size:1.05rem; font-weight:800; margin-bottom:0.75rem;">Upcoming 14 Days</h2>
+            <div id="prog-upcoming-list"></div>
+          </section>
+
+          <section class="card" aria-labelledby="backup-heading">
+            <h2 id="backup-heading" style="font-size:1.05rem; font-weight:800; margin-bottom:0.75rem;">Backup &amp; Utilities</h2>
+            <div class="chip-row" style="gap:0.55rem;">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-export-json">Export Backup (.json)</button>
+              <label class="btn btn-sm" style="cursor:pointer;">
+                Import Backup (.json)
+                <input type="file" id="input-import-json" accept="application/json,.json" class="sr-only">
+              </label>
+              <button type="button" class="btn btn-sm" id="btn-print">Print View</button>
+              <button type="button" class="btn btn-sm" id="btn-load-sample">Load Sample Study Week</button>
+              <button type="button" class="btn btn-danger btn-sm" id="btn-reset-all">Reset All Data</button>
+            </div>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-top:0.65rem;">
+              All data is stored locally in your browser via <code>localStorage</code>. Export regular JSON backups to keep your schedule safe across devices.
+            </p>
+          </section>
+        </div>
+
+        <section class="card" aria-labelledby="exams-heading">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
+            <h2 id="exams-heading" style="font-size:1.05rem; font-weight:800;">My Exam Dates (Optional)</h2>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-add-exam">+ Add Exam Date</button>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.75rem;">
+            Pin official paper dates here to highlight them on your Calendar and update the header countdown.
+          </p>
+          <div id="prog-exam-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       MODALS / DIALOGS
+       ================================================================= -->
+  <!-- Study Task Modal -->
+  <div id="modal-task-backdrop" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-task-title">
+      <div class="modal-header">
+        <h2 id="modal-task-title">Add Study Task</h2>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="modal-task-backdrop" aria-label="Close dialog">&times;</button>
+      </div>
+      <form id="form-task" class="modal-body" novalidate>
+        <input type="hidden" id="task-id">
+        <div class="form-grid">
+          <div class="field">
+            <label for="task-date">Date</label>
+            <input type="date" id="task-date" class="input" min="2026-12-01" max="2027-06-30" required>
+          </div>
+          <div class="field">
+            <label for="task-session-type">Session Type</label>
+            <select id="task-session-type" class="select">
+              <option value="Learn / Notes">Learn / Notes</option>
+              <option value="Practice Questions">Practice Questions</option>
+              <option value="Past Paper">Past Paper</option>
+              <option value="Revision / Review">Revision / Review</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="task-subject">Subject</label>
+            <select id="task-subject" class="select" required></select>
+          </div>
+          <div class="field">
+            <label for="task-paper">Paper</label>
+            <select id="task-paper" class="select" required></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="task-topic">Topic</label>
+          <select id="task-topic" class="select" required></select>
+        </div>
+
+        <fieldset class="field" style="border:none; padding:0; margin:0;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <legend>Subtopics</legend>
+            <div style="display:flex; gap:0.35rem;">
+              <button type="button" class="btn btn-sm" id="btn-task-sub-all">Select All</button>
+              <button type="button" class="btn btn-sm" id="btn-task-sub-clear">Clear</button>
+            </div>
+          </div>
+          <div id="task-subtopics-list" class="subtopic-checklist"></div>
+        </fieldset>
+
+        <div class="field">
+          <label for="task-note">Custom Focus Note (optional)</label>
+          <input type="text" id="task-note" class="input" placeholder="e.g. Past paper 2025 P42 Q4–Q7">
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="task-start">Start Time</label>
+            <input type="time" id="task-start" class="input" required>
+          </div>
+          <div class="field">
+            <label for="task-end">End Time</label>
+            <input type="time" id="task-end" class="input" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Quick Duration</span>
+          <div class="chip-row" id="task-duration-chips">
+            <button type="button" class="chip" data-dur="30">30m</button>
+            <button type="button" class="chip" data-dur="45">45m</button>
+            <button type="button" class="chip" data-dur="60">1h</button>
+            <button type="button" class="chip" data-dur="90">1.5h</button>
+            <button type="button" class="chip" data-dur="120">2h</button>
+            <button type="button" class="chip" data-dur="180">3h</button>
+          </div>
+        </div>
+
+        <label class="check-label">
+          <input type="checkbox" id="task-mark-status" checked>
+          Mark selected subtopic(s) as 'In Progress' (or 'Confident' when completed)
+        </label>
+
+        <div id="task-conflict-warning" class="conflict-banner" hidden></div>
+        <div id="task-form-error" class="conflict-banner" hidden></div>
+      </form>
+      <div class="modal-footer">
+        <div style="display:flex; gap:0.4rem;">
+          <button type="button" class="btn btn-danger btn-sm" id="btn-task-delete" hidden>Delete</button>
+          <button type="button" class="btn btn-sm" id="btn-task-duplicate" hidden>Duplicate</button>
+        </div>
+        <div style="display:flex; gap:0.45rem;">
+          <button type="button" class="btn" data-close-modal="modal-task-backdrop">Cancel</button>
+          <button type="submit" form="form-task" class="btn btn-primary" id="btn-task-save">Save Task</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Break / Busy Modal -->
+  <div id="modal-block-backdrop" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-block-title">
+      <div class="modal-header">
+        <h2 id="modal-block-title">Add Break / Busy Time</h2>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="modal-block-backdrop" aria-label="Close dialog">&times;</button>
+      </div>
+      <form id="form-block" class="modal-body" novalidate>
+        <input type="hidden" id="block-id">
+        <input type="hidden" id="block-series-id">
+
+        <div class="field">
+          <span style="font-size:0.85rem; font-weight:700;">Category</span>
+          <div class="chip-row" role="group" aria-label="Block category">
+            <button type="button" class="chip" id="block-cat-brk" aria-pressed="true">Break (Rest / Meal / Recharge)</button>
+            <button type="button" class="chip" id="block-cat-busy" aria-pressed="false">Busy / Unavailable</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="block-title">Title / Label</label>
+          <input type="text" id="block-title" class="input" placeholder="e.g. Lunch Break, College, Tuition" required>
+          <div class="chip-row" id="block-quick-labels" style="margin-top:0.25rem;">
+            <button type="button" class="chip" data-quick-label="Lunch Break" data-quick-cat="BRK">Lunch Break</button>
+            <button type="button" class="chip" data-quick-label="Dinner" data-quick-cat="BRK">Dinner</button>
+            <button type="button" class="chip" data-quick-label="Short Rest" data-quick-cat="BRK">Short Rest</button>
+            <button type="button" class="chip" data-quick-label="College" data-quick-cat="BUSY">College</button>
+            <button type="button" class="chip" data-quick-label="Tuition" data-quick-cat="BUSY">Tuition</button>
+            <button type="button" class="chip" data-quick-label="Mock Exam" data-quick-cat="BUSY">Mock Exam</button>
+            <button type="button" class="chip" data-quick-label="Family Event" data-quick-cat="BUSY">Family Event</button>
+            <button type="button" class="chip" data-quick-label="Rest Day" data-quick-cat="BRK">Rest Day</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="block-date">Date</label>
+            <input type="date" id="block-date" class="input" min="2026-12-01" max="2027-06-30" required>
+          </div>
+          <div class="field">
+            <span style="font-size:0.85rem; font-weight:700;">Scope</span>
+            <div class="chip-row">
+              <button type="button" class="chip" id="block-scope-time" aria-pressed="true">Specific Time</button>
+              <button type="button" class="chip" id="block-scope-allday" aria-pressed="false">Whole Day</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="block-time-fields">
+          <div class="form-grid">
+            <div class="field">
+              <label for="block-start">Start Time</label>
+              <input type="time" id="block-start" class="input">
+            </div>
+            <div class="field">
+              <label for="block-end">End Time</label>
+              <input type="time" id="block-end" class="input">
+            </div>
+          </div>
+          <div class="chip-row" id="block-duration-chips" style="margin-top:0.45rem;">
+            <button type="button" class="chip" data-bdur="15">15m</button>
+            <button type="button" class="chip" data-bdur="30">30m</button>
+            <button type="button" class="chip" data-bdur="60">1h</button>
+            <button type="button" class="chip" data-bdur="120">2h</button>
+            <button type="button" class="chip" data-bdur="240">4h</button>
+          </div>
+        </div>
+
+        <div id="block-repeat-wrap" class="field">
+          <label for="block-repeat">Repeat Rule</label>
+          <select id="block-repeat" class="select">
+            <option value="none">Just this day</option>
+            <option value="weekdays">Every weekday (Mon–Fri)</option>
+            <option value="weekends">Every weekend (Sat–Sun)</option>
+            <option value="custom">Specific days of week</option>
+          </select>
+          <div id="block-dow-wrap" class="dow-grid" style="margin-top:0.4rem;" hidden>
+            <button type="button" class="dow-btn" data-dow="1" aria-pressed="false">Mon</button>
+            <button type="button" class="dow-btn" data-dow="2" aria-pressed="false">Tue</button>
+            <button type="button" class="dow-btn" data-dow="3" aria-pressed="false">Wed</button>
+            <button type="button" class="dow-btn" data-dow="4" aria-pressed="false">Thu</button>
+            <button type="button" class="dow-btn" data-dow="5" aria-pressed="false">Fri</button>
+            <button type="button" class="dow-btn" data-dow="6" aria-pressed="false">Sat</button>
+            <button type="button" class="dow-btn" data-dow="0" aria-pressed="false">Sun</button>
+          </div>
+          <div id="block-until-wrap" class="field" style="margin-top:0.45rem;" hidden>
+            <label for="block-until">Repeat Until Date</label>
+            <input type="date" id="block-until" class="input" min="2026-12-01" max="2027-06-30" value="2027-05-31">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="block-notes">Notes (optional)</label>
+          <textarea id="block-notes" class="textarea" placeholder="Optional details..."></textarea>
+        </div>
+
+        <div id="block-conflict-warning" class="conflict-banner" hidden></div>
+        <div id="block-form-error" class="conflict-banner" hidden></div>
+      </form>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger btn-sm" id="btn-block-delete" hidden>Delete</button>
+        <div style="display:flex; gap:0.45rem; margin-left:auto;">
+          <button type="button" class="btn" data-close-modal="modal-block-backdrop">Cancel</button>
+          <button type="submit" form="form-block" class="btn btn-primary" id="btn-block-save">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exam Date Modal -->
+  <div id="modal-exam-backdrop" class="modal-backdrop" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="modal-exam-title">
+      <div class="modal-header">
+        <h2 id="modal-exam-title">Add Exam Date</h2>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="modal-exam-backdrop" aria-label="Close dialog">&times;</button>
+      </div>
+      <form id="form-exam" class="modal-body" novalidate>
+        <input type="hidden" id="exam-id">
+        <div class="field">
+          <label for="exam-label">Paper / Exam Label</label>
+          <input type="text" id="exam-label" class="input" placeholder="e.g. Physics 9702/42" required>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="exam-date">Date</label>
+            <input type="date" id="exam-date" class="input" min="2026-12-01" max="2027-06-30" required>
+          </div>
+          <div class="field">
+            <label for="exam-time">Time (optional)</label>
+            <input type="time" id="exam-time" class="input">
+          </div>
+        </div>
+        <div id="exam-form-error" class="conflict-banner" hidden></div>
+      </form>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal="modal-exam-backdrop">Cancel</button>
+        <button type="submit" form="form-exam" class="btn btn-primary">Save Exam Date</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Dialog Modal (Replaces native confirm/alert) -->
+  <div id="modal-confirm-backdrop" class="modal-backdrop" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title">
+      <div class="modal-header">
+        <h2 id="modal-confirm-title">Confirm Action</h2>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="modal-confirm-backdrop" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="modal-confirm-message" style="font-size:0.95rem;"></p>
+      </div>
+      <div class="modal-footer" id="modal-confirm-actions" style="justify-content:flex-end;"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    'use strict';
+
+    /* =====================================================================
+       1. CONSTANTS & DATE ANCHORS
+       ===================================================================== */
+    const STORAGE_KEY = 'cie_a2_planner_v1';
+    const TODAY_ISO = '2026-12-30';
+    const MIN_DATE = '2026-12-01';
+    const MAX_DATE = '2027-06-30';
+    const EXAM_WIN_START = '2027-05-01';
+    const EXAM_WIN_END = '2027-06-15';
+
+    const MONTHS = [
+      { year: 2026, month: 11, label: 'December 2026', key: '2026-12' },
+      { year: 2027, month: 0,  label: 'January 2027',  key: '2027-01' },
+      { year: 2027, month: 1,  label: 'February 2027', key: '2027-02' },
+      { year: 2027, month: 2,  label: 'March 2027',    key: '2027-03' },
+      { year: 2027, month: 3,  label: 'April 2027',    key: '2027-04' },
+      { year: 2027, month: 4,  label: 'May 2027',      key: '2027-05' },
+      { year: 2027, month: 5,  label: 'June 2027',     key: '2027-06' }
+    ];
+
+    const SUBJECT_META = {
+      PHY: { code: '9702', name: 'Physics (9702)', badge: 'PHY', cls: 'phy' },
+      MAT: { code: '9709', name: 'Mathematics (9709)', badge: 'MAT', cls: 'mat' },
+      CS:  { code: '9618', name: 'Computer Science (9618)', badge: 'CS', cls: 'cs' }
+    };
+
+    const STATUS_LABELS = {
+      'not-started': 'Not Started',
+      'in-progress': 'In Progress',
+      'needs-revision': 'Needs Revision',
+      'confident': 'Confident'
+    };
+
+    const ICONS = {
+      PHY: '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>',
+      MAT: '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 5H6l6 7-6 7h12"/></svg>',
+      CS:  '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>',
+      BRK: '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h11v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V8Z"/><path d="M16 9h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2"/></svg>',
+      BUSY:'<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+      WARN:'<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>'
+    };
+
+    /* =====================================================================
+       2. COMPLETE OFFICIAL CAMBRIDGE A2-ONLY SYLLABUS DATA
+       ===================================================================== */
+    const SYLLABUS = {
+      PHY: {
+        name: 'Physics (9702)',
+        papers: [
+          {
+            id: 'P4',
+            label: 'Paper 4: A Level Structured Questions',
+            badge: 'Paper 4',
+            topics: [
+              { id: 'phy-12', title: 'Topic 12: Motion in a circle', subtopics: [
+                { id: 'phy-12-1', code: '12.1', title: 'Kinematics of uniform circular motion', desc: 'Radians, angular displacement, angular speed (ω = 2π/T = v/r)' },
+                { id: 'phy-12-2', code: '12.2', title: 'Centripetal acceleration', desc: 'a = rω² = v²/r, centripetal force F = mrω² = mv²/r' }
+              ]},
+              { id: 'phy-13', title: 'Topic 13: Gravitational fields', subtopics: [
+                { id: 'phy-13-1', code: '13.1', title: 'Gravitational field', desc: 'Field of force, gravitational field strength g = F/m, lines of force' },
+                { id: 'phy-13-2', code: '13.2', title: 'Gravitational force between point masses', desc: "Newton's law F = Gm₁m₂/r², circular & geostationary orbits" },
+                { id: 'phy-13-3', code: '13.3', title: 'Gravitational field of a point mass', desc: "g = GM/r², uniform field approximation near Earth's surface" },
+                { id: 'phy-13-4', code: '13.4', title: 'Gravitational potential', desc: 'φ = -GM/r, gravitational potential energy Ep = -GMm/r' }
+              ]},
+              { id: 'phy-14', title: 'Topic 14: Temperature', subtopics: [
+                { id: 'phy-14-1', code: '14.1', title: 'Thermal equilibrium', desc: 'Net transfer of thermal energy, equal temperature' },
+                { id: 'phy-14-2', code: '14.2', title: 'Temperature scales', desc: 'Thermometric properties, thermodynamic (Kelvin) scale, absolute zero, °C ↔ K' },
+                { id: 'phy-14-3', code: '14.3', title: 'Specific heat capacity and specific latent heat', desc: 'Q = mcΔθ, Q = mL (fusion & vaporisation)' }
+              ]},
+              { id: 'phy-15', title: 'Topic 15: Ideal gases', subtopics: [
+                { id: 'phy-15-1', code: '15.1', title: 'The mole', desc: 'Amount of substance, Avogadro constant NA' },
+                { id: 'phy-15-2', code: '15.2', title: 'Equation of state', desc: 'Ideal gas definition, pV = nRT = NkT' },
+                { id: 'phy-15-3', code: '15.3', title: 'Kinetic theory of gases', desc: 'Assumptions, pV = ⅓Nm⟨c²⟩, mean translational KE = (3/2)kT' }
+              ]},
+              { id: 'phy-16', title: 'Topic 16: Thermodynamics', subtopics: [
+                { id: 'phy-16-1', code: '16.1', title: 'Internal energy', desc: 'Sum of random kinetic and potential energies of molecules' },
+                { id: 'phy-16-2', code: '16.2', title: 'The first law of thermodynamics', desc: 'ΔU = q + W, work done W = pΔV at constant pressure' }
+              ]},
+              { id: 'phy-17', title: 'Topic 17: Oscillations', subtopics: [
+                { id: 'phy-17-1', code: '17.1', title: 'Simple harmonic oscillations', desc: 'Displacement, amplitude, period, frequency, ω, phase difference, a = -ω²x, x = x₀ sin(ωt), v = ±ω√(x₀² - x²)' },
+                { id: 'phy-17-2', code: '17.2', title: 'Energy in simple harmonic motion', desc: 'Interchange of KE and PE, total energy = ½mω²x₀²' },
+                { id: 'phy-17-3', code: '17.3', title: 'Damped and forced oscillations, resonance', desc: 'Light, critical and heavy damping, forced oscillations & resonance' }
+              ]},
+              { id: 'phy-18', title: 'Topic 18: Electric fields', subtopics: [
+                { id: 'phy-18-1', code: '18.1', title: 'Electric fields and field lines', desc: 'E = F/Q, electric field line representation' },
+                { id: 'phy-18-2', code: '18.2', title: 'Uniform electric fields', desc: 'E = ΔV/Δd, motion of charged particles in uniform fields' },
+                { id: 'phy-18-3', code: '18.3', title: 'Electric force between point charges', desc: "Coulomb's law F = Q₁Q₂/(4πε₀r²), hollow conducting sphere field" },
+                { id: 'phy-18-4', code: '18.4', title: 'Electric field of a point charge', desc: 'E = Q/(4πε₀r²)' },
+                { id: 'phy-18-5', code: '18.5', title: 'Electric potential', desc: 'V = Q/(4πε₀r), Ep = Qq/(4πε₀r), relation E = -dV/dr' }
+              ]},
+              { id: 'phy-19', title: 'Topic 19: Capacitance', subtopics: [
+                { id: 'phy-19-1', code: '19.1', title: 'Capacitors and capacitance', desc: 'C = Q/V, capacitors in series and parallel' },
+                { id: 'phy-19-2', code: '19.2', title: 'Energy stored in a capacitor', desc: 'Area under Q-V graph, W = ½QV = ½CV² = ½Q²/C' },
+                { id: 'phy-19-3', code: '19.3', title: 'Discharging a capacitor', desc: 'Time constant τ = RC, exponential decay x = x₀e^(-t/RC) for Q, V, and I' }
+              ]},
+              { id: 'phy-20', title: 'Topic 20: Magnetic fields', subtopics: [
+                { id: 'phy-20-1', code: '20.1', title: 'Concept of a magnetic field', desc: 'Field lines, magnetic flux density B' },
+                { id: 'phy-20-2', code: '20.2', title: 'Force on a current-carrying conductor', desc: "F = BIL sinθ, Fleming's left-hand rule, definition of the tesla, Hall voltage VH = BI/(ntq)" },
+                { id: 'phy-20-3', code: '20.3', title: 'Force on a moving charge', desc: 'F = BQv sinθ, circular motion, velocity selection (E/B)' },
+                { id: 'phy-20-4', code: '20.4', title: 'Magnetic fields due to currents', desc: 'Long straight wire, flat coil, solenoid, forces between parallel conductors' },
+                { id: 'phy-20-5', code: '20.5', title: 'Electromagnetic induction', desc: "Magnetic flux Φ = BA, flux linkage NΦ, Faraday's law, Lenz's law" }
+              ]},
+              { id: 'phy-21', title: 'Topic 21: Alternating currents', subtopics: [
+                { id: 'phy-21-1', code: '21.1', title: 'Characteristics of alternating currents', desc: 'Sinusoidal I = I₀ sin(ωt), period, frequency, peak and r.m.s. values, mean power = ½P₀' },
+                { id: 'phy-21-2', code: '21.2', title: 'Rectification and smoothing', desc: 'Half-wave and full-wave bridge rectification, capacitor smoothing and ripple' }
+              ]},
+              { id: 'phy-22', title: 'Topic 22: Quantum physics', subtopics: [
+                { id: 'phy-22-1', code: '22.1', title: 'Energy and momentum of a photon', desc: 'E = hf, p = E/c, electronvolt (eV)' },
+                { id: 'phy-22-2', code: '22.2', title: 'Photoelectric effect', desc: 'Threshold frequency/wavelength, work function Φ, hf = Φ + ½mv²max, stopping potential' },
+                { id: 'phy-22-3', code: '22.3', title: 'Wave–particle duality', desc: 'Electron diffraction, de Broglie wavelength λ = h/p' },
+                { id: 'phy-22-4', code: '22.4', title: 'Energy levels in atoms and line spectra', desc: 'Emission and absorption spectra, transitions hf = E₁ - E₂' }
+              ]},
+              { id: 'phy-23', title: 'Topic 23: Nuclear physics', subtopics: [
+                { id: 'phy-23-1', code: '23.1', title: 'Mass defect and nuclear binding energy', desc: 'ΔE = Δmc², binding energy per nucleon, fission and fusion' },
+                { id: 'phy-23-2', code: '23.2', title: 'Radioactive decay', desc: 'Spontaneous/random decay, decay constant λ, A = λN, half-life t½ = ln2/λ, N = N₀e^(-λt)' }
+              ]},
+              { id: 'phy-24', title: 'Topic 24: Medical physics', subtopics: [
+                { id: 'phy-24-1', code: '24.1', title: 'Production and use of ultrasound', desc: 'Piezoelectric transducer, acoustic impedance Z = ρc, reflection coefficient, attenuation I = I₀e^(-μx)' },
+                { id: 'phy-24-2', code: '24.2', title: 'Production and use of X-rays', desc: 'X-ray tube, attenuation I = I₀e^(-μx), contrast media, CT scanning' },
+                { id: 'phy-24-3', code: '24.3', title: 'PET scanning', desc: 'Tracers, β+ decay, electron-positron annihilation, gamma photons & imaging' }
+              ]},
+              { id: 'phy-25', title: 'Topic 25: Astronomy and cosmology', subtopics: [
+                { id: 'phy-25-1', code: '25.1', title: 'Standard candles', desc: 'Luminosity L, radiant flux intensity F = L/(4πd²), standard candles' },
+                { id: 'phy-25-2', code: '25.2', title: 'Stellar radii', desc: "Wien's displacement law (λmax ∝ 1/T), Stefan–Boltzmann law L = 4πσr²T⁴" },
+                { id: 'phy-25-3', code: '25.3', title: "Hubble's law and the Big Bang theory", desc: "Redshift Δλ/λ ≈ Δf/f ≈ v/c, Hubble's law v ≈ H₀d, expanding universe & Big Bang" }
+              ]}
+            ]
+          },
+          {
+            id: 'P5',
+            label: 'Paper 5: Planning, Analysis and Evaluation',
+            badge: 'Paper 5',
+            topics: [
+              { id: 'phy-p5-1', title: 'Topic P5.1: Planning', subtopics: [
+                { id: 'phy-p5-1-1', code: 'P5.1.1', title: 'Defining the problem', desc: 'Independent, dependent, and control variables' },
+                { id: 'phy-p5-1-2', code: 'P5.1.2', title: 'Methods of data collection', desc: 'Apparatus, labelled diagrams, measurement techniques' },
+                { id: 'phy-p5-1-3', code: 'P5.1.3', title: 'Method of analysis', desc: 'Linearising relationships, gradient and y-intercept expressions' },
+                { id: 'phy-p5-1-4', code: 'P5.1.4', title: 'Safety considerations', desc: 'Identifying specific hazards and practical risk mitigation' }
+              ]},
+              { id: 'phy-p5-2', title: 'Topic P5.2: Analysis, conclusions and evaluation', subtopics: [
+                { id: 'phy-p5-2-1', code: 'P5.2.1', title: 'Data analysis & uncertainties', desc: 'Absolute/percentage uncertainty propagation, tables & sig figs' },
+                { id: 'phy-p5-2-2', code: 'P5.2.2', title: 'Graphs & lines of best/worst fit', desc: 'Error bars, gradient and intercept uncertainties' },
+                { id: 'phy-p5-2-3', code: 'P5.2.3', title: 'Evaluation & improvements', desc: 'Identifying limitations and proposing realistic improvements' }
+              ]}
+            ]
+          }
+        ]
+      },
+      MAT: {
+        name: 'Mathematics (9709)',
+        papers: [
+          {
+            id: 'P3',
+            label: 'Paper 3: Pure Mathematics 3 (Mandatory A2 Core)',
+            badge: 'Paper 3',
+            topics: [
+              { id: 'mat-3-1', title: '3.1 Algebra', subtopics: [
+                { id: 'mat-3-1-1', code: '3.1.1', title: 'Modulus function', desc: '|x| graphs, solving modulus equations and inequalities' },
+                { id: 'mat-3-1-2', code: '3.1.2', title: 'Polynomials', desc: 'Division, factor theorem and remainder theorem' },
+                { id: 'mat-3-1-3', code: '3.1.3', title: 'Partial fractions', desc: 'Distinct linear, repeated linear, and irreducible quadratic factors' },
+                { id: 'mat-3-1-4', code: '3.1.4', title: 'Binomial expansion', desc: 'Expanding (1 + x)^n and (a + bx)^n for rational/negative n and validity' }
+              ]},
+              { id: 'mat-3-2', title: '3.2 Logarithmic and exponential functions', subtopics: [
+                { id: 'mat-3-2-1', code: '3.2.1', title: 'Laws of logarithms and exponents', desc: 'Simplifying expressions and base conversions' },
+                { id: 'mat-3-2-2', code: '3.2.2', title: 'Natural logarithms and e^x', desc: 'Graphs, inverses, solving exponential & log equations/inequalities' },
+                { id: 'mat-3-2-3', code: '3.2.3', title: 'Linearising relationships', desc: 'Transforming y = kx^n and y = kb^x into linear form' }
+              ]},
+              { id: 'mat-3-3', title: '3.3 Trigonometry', subtopics: [
+                { id: 'mat-3-3-1', code: '3.3.1', title: 'Reciprocal trig ratios', desc: 'sec, cosec, cot graphs, values, and Pythagorean identities' },
+                { id: 'mat-3-3-2', code: '3.3.2', title: 'Compound-angle formulae', desc: 'sin(A±B), cos(A±B), tan(A±B) identities and equations' },
+                { id: 'mat-3-3-3', code: '3.3.3', title: 'Double-angle formulae', desc: 'sin 2A, cos 2A, tan 2A proofs and equation solving' },
+                { id: 'mat-3-3-4', code: '3.3.4', title: 'Harmonic form', desc: 'Expressing a sinθ + b cosθ as R sin(θ±α) or R cos(θ±α)' }
+              ]},
+              { id: 'mat-3-4', title: '3.4 Differentiation', subtopics: [
+                { id: 'mat-3-4-1', code: '3.4.1', title: 'Standard A2 derivatives', desc: 'Differentiating e^x, ln x, sin x, cos x, tan x' },
+                { id: 'mat-3-4-2', code: '3.4.2', title: 'Product rule and quotient rule', desc: 'Derivatives of products and quotients' },
+                { id: 'mat-3-4-3', code: '3.4.3', title: 'Implicit differentiation', desc: 'Finding dy/dx and stationary points for implicit curves' },
+                { id: 'mat-3-4-4', code: '3.4.4', title: 'Parametric differentiation', desc: 'Finding dy/dx for x = f(t), y = g(t) and tangent/normal lines' }
+              ]},
+              { id: 'mat-3-5', title: '3.5 Integration', subtopics: [
+                { id: 'mat-3-5-1', code: '3.5.1', title: 'Standard A2 integrals', desc: 'e^(ax+b), 1/(ax+b), sin/cos/sec²(ax+b)' },
+                { id: 'mat-3-5-2', code: '3.5.2', title: 'Trig identities & partial fractions', desc: 'Rewriting integrals using identities or partial fractions' },
+                { id: 'mat-3-5-3', code: '3.5.3', title: 'Logarithmic form', desc: "Recognising ∫ kf'(x)/f(x) dx = k ln|f(x)| + c" },
+                { id: 'mat-3-5-4', code: '3.5.4', title: 'Integration by parts', desc: 'Definite and indefinite integration by parts' },
+                { id: 'mat-3-5-5', code: '3.5.5', title: 'Trapezium rule', desc: 'Numerical integration approximation and over/under-estimate' }
+              ]},
+              { id: 'mat-3-6', title: '3.6 Numerical solution of equations', subtopics: [
+                { id: 'mat-3-6-1', code: '3.6.1', title: 'Sign-change method', desc: 'Locating a root within an interval [a, b]' },
+                { id: 'mat-3-6-2', code: '3.6.2', title: 'Iterative sequences', desc: 'Rearranging f(x)=0 to x = F(x), x_(n+1) = F(x_n)' },
+                { id: 'mat-3-6-3', code: '3.6.3', title: 'Convergence & divergence', desc: 'Staircase and cobweb behaviour' }
+              ]},
+              { id: 'mat-3-7', title: '3.7 Vectors (3D lines only — no planes)', subtopics: [
+                { id: 'mat-3-7-1', code: '3.7.1', title: '3D vector basics', desc: 'Position/displacement vectors, magnitude, and unit vectors' },
+                { id: 'mat-3-7-2', code: '3.7.2', title: 'Scalar (dot) product', desc: 'Angle between two vectors and perpendicularity condition' },
+                { id: 'mat-3-7-3', code: '3.7.3', title: 'Vector equation of a line', desc: 'r = a + tb in 3D space' },
+                { id: 'mat-3-7-4', code: '3.7.4', title: 'Relative positions of lines', desc: 'Parallel, intersecting, and skew lines; intersection point' },
+                { id: 'mat-3-7-5', code: '3.7.5', title: 'Perpendicular distance', desc: 'Shortest distance from a point to a line in 3D' }
+              ]},
+              { id: 'mat-3-8', title: '3.8 Differential equations', subtopics: [
+                { id: 'mat-3-8-1', code: '3.8.1', title: 'Formulating differential equations', desc: 'Translating rates of change from context' },
+                { id: 'mat-3-8-2', code: '3.8.2', title: 'Separation of variables', desc: 'Finding general solutions to first-order ODEs' },
+                { id: 'mat-3-8-3', code: '3.8.3', title: 'Particular solutions & interpretation', desc: 'Applying initial conditions, asymptotic behaviour' }
+              ]},
+              { id: 'mat-3-9', title: '3.9 Complex numbers', subtopics: [
+                { id: 'mat-3-9-1', code: '3.9.1', title: 'Cartesian form & operations', desc: 'i² = -1, conjugate, add/subtract/multiply/divide' },
+                { id: 'mat-3-9-2', code: '3.9.2', title: 'Square roots & polynomial equations', desc: 'Finding √(a+bi) and complex conjugate roots' },
+                { id: 'mat-3-9-3', code: '3.9.3', title: 'Argand diagrams, modulus & argument', desc: 'Plotting z, |z|, arg(z) in (-π, π]' },
+                { id: 'mat-3-9-4', code: '3.9.4', title: 'Polar & exponential form', desc: 'r(cosθ + i sinθ), re^(iθ), multiply/divide in polar form' },
+                { id: 'mat-3-9-5', code: '3.9.5', title: 'Loci in the Argand diagram', desc: 'Circles |z-a|=r, perpendicular bisectors, half-lines arg(z-a)=θ, inequalities' }
+              ]}
+            ]
+          },
+          {
+            id: 'P4',
+            label: 'Paper 4: Mechanics (Optional Applied Paper)',
+            badge: 'Paper 4',
+            topics: [
+              { id: 'mat-4-1', title: '4.1 Forces and equilibrium', subtopics: [
+                { id: 'mat-4-1-1', code: '4.1.1', title: 'Resultants & resolving forces', desc: 'Equilibrium of coplanar forces' },
+                { id: 'mat-4-1-2', code: '4.1.2', title: 'Friction & limiting equilibrium', desc: 'F ≤ μR, rough/smooth inclined planes' }
+              ]},
+              { id: 'mat-4-2', title: '4.2 Kinematics of motion in a straight line', subtopics: [
+                { id: 'mat-4-2-1', code: '4.2.1', title: 'Motion graphs', desc: 'Displacement-time and velocity-time graphs' },
+                { id: 'mat-4-2-2', code: '4.2.2', title: 'Constant acceleration (SUVAT)', desc: 'Straight-line & vertical motion under gravity' },
+                { id: 'mat-4-2-3', code: '4.2.3', title: 'Calculus in kinematics', desc: 'Differentiating/integrating s, v, a with respect to t' }
+              ]},
+              { id: 'mat-4-3', title: '4.3 Momentum', subtopics: [
+                { id: 'mat-4-3-1', code: '4.3.1', title: 'Linear momentum & collisions', desc: 'p = mv, conservation of momentum, direct impact' }
+              ]},
+              { id: 'mat-4-4', title: "4.4 Newton's laws of motion", subtopics: [
+                { id: 'mat-4-4-1', code: '4.4.1', title: 'Force and acceleration', desc: 'F = ma, weight W = mg, resistance' },
+                { id: 'mat-4-4-2', code: '4.4.2', title: 'Connected particles', desc: 'Light inextensible strings, smooth pulleys, lifts, planes' }
+              ]},
+              { id: 'mat-4-5', title: '4.5 Energy, work and power', subtopics: [
+                { id: 'mat-4-5-1', code: '4.5.1', title: 'Work done & mechanical energy', desc: 'Work, KE, GPE, work-energy principle & conservation' },
+                { id: 'mat-4-5-2', code: '4.5.2', title: 'Power', desc: 'P = Fv and maximum speed / acceleration problems' }
+              ]}
+            ]
+          },
+          {
+            id: 'P5',
+            label: 'Paper 5: Probability & Statistics 1 (Optional Applied Paper)',
+            badge: 'Paper 5',
+            topics: [
+              { id: 'mat-5-1', title: '5.1 Representation of data', subtopics: [
+                { id: 'mat-5-1-1', code: '5.1.1', title: 'Diagrams', desc: 'Stem-and-leaf, box-and-whisker, histograms (frequency density), cumulative frequency' },
+                { id: 'mat-5-1-2', code: '5.1.2', title: 'Measures of location & spread', desc: 'Mean, median, mode, IQR, variance & SD (including coded data)' }
+              ]},
+              { id: 'mat-5-2', title: '5.2 Permutations and combinations', subtopics: [
+                { id: 'mat-5-2-1', code: '5.2.1', title: 'Permutations', desc: 'Factorials, repeated objects, restrictions (together/apart)' },
+                { id: 'mat-5-2-2', code: '5.2.2', title: 'Combinations', desc: 'nCr selections and grouping problems' }
+              ]},
+              { id: 'mat-5-3', title: '5.3 Probability', subtopics: [
+                { id: 'mat-5-3-1', code: '5.3.1', title: 'Core rules & events', desc: 'Addition/multiplication, mutually exclusive, independent events' },
+                { id: 'mat-5-3-2', code: '5.3.2', title: 'Conditional probability', desc: 'P(A|B), tree diagrams, Venn diagrams' }
+              ]},
+              { id: 'mat-5-4', title: '5.4 Discrete random variables', subtopics: [
+                { id: 'mat-5-4-1', code: '5.4.1', title: 'Distribution tables, E(X) & Var(X)', desc: 'Probability distributions and expectations' },
+                { id: 'mat-5-4-2', code: '5.4.2', title: 'Binomial distribution', desc: 'B(n, p) probabilities, mean and variance' },
+                { id: 'mat-5-4-3', code: '5.4.3', title: 'Geometric distribution', desc: 'Geo(p) probabilities, mean and mode' }
+              ]},
+              { id: 'mat-5-5', title: '5.5 The normal distribution', subtopics: [
+                { id: 'mat-5-5-1', code: '5.5.1', title: 'Standardisation & normal tables', desc: 'Z = (X-μ)/σ, forward and inverse lookup' },
+                { id: 'mat-5-5-2', code: '5.5.2', title: 'Normal approximation to binomial', desc: 'Conditions (np>5, nq>5) and continuity correction' }
+              ]}
+            ]
+          },
+          {
+            id: 'P6',
+            label: 'Paper 6: Probability & Statistics 2 (Optional Applied Paper)',
+            badge: 'Paper 6',
+            topics: [
+              { id: 'mat-6-1', title: '6.1 The Poisson distribution', subtopics: [
+                { id: 'mat-6-1-1', code: '6.1.1', title: 'Poisson model Po(λ)', desc: 'Formula, mean/variance, sum of independent Poisson variables' },
+                { id: 'mat-6-1-2', code: '6.1.2', title: 'Approximations involving Poisson', desc: 'Poisson approx to binomial, Normal approx to Poisson' }
+              ]},
+              { id: 'mat-6-2', title: '6.2 Linear combinations of random variables', subtopics: [
+                { id: 'mat-6-2-1', code: '6.2.1', title: 'E(aX+b), Var(aX+b) & aX±bY', desc: 'Independent Normal and Poisson combinations' }
+              ]},
+              { id: 'mat-6-3', title: '6.3 Continuous random variables', subtopics: [
+                { id: 'mat-6-3-1', code: '6.3.1', title: 'Probability density functions (PDF)', desc: 'Integration for probabilities, median/quartiles/percentiles' },
+                { id: 'mat-6-3-2', code: '6.3.2', title: 'Expectation & variance', desc: 'E(X), Var(X) and E(g(X)) via integration' }
+              ]},
+              { id: 'mat-6-4', title: '6.4 Sampling and estimation', subtopics: [
+                { id: 'mat-6-4-1', code: '6.4.1', title: 'Random sampling & unbiased estimates', desc: 'Bias, unbiased sample mean & variance estimates' },
+                { id: 'mat-6-4-2', code: '6.4.2', title: 'Sample mean distribution & CLT', desc: 'Central Limit Theorem for non-normal populations' },
+                { id: 'mat-6-4-3', code: '6.4.3', title: 'Confidence intervals', desc: 'Intervals for population mean and population proportion' }
+              ]},
+              { id: 'mat-6-5', title: '6.5 Hypothesis tests', subtopics: [
+                { id: 'mat-6-5-1', code: '6.5.1', title: 'Test setup & error types', desc: 'H₀/H₁, 1- & 2-tailed, critical region, p-value, Type I & II errors' },
+                { id: 'mat-6-5-2', code: '6.5.2', title: 'Distribution hypothesis tests', desc: 'Binomial, Poisson, and Normal population mean tests' }
+              ]}
+            ]
+          }
+        ]
+      },
+      CS: {
+        name: 'Computer Science (9618)',
+        papers: [
+          {
+            id: 'P3',
+            label: 'Paper 3: Advanced Theory (Topics 13–18)',
+            badge: 'Paper 3',
+            topics: [
+              { id: 'cs-13', title: '13. Data representation', subtopics: [
+                { id: 'cs-13-1', code: '13.1', title: 'User-defined data types', desc: 'Non-composite (enumerated, pointer) and composite (set, record, class/object)' },
+                { id: 'cs-13-2', code: '13.2', title: 'File organisation and access', desc: 'Serial, sequential, random access; hashing algorithms & collisions' },
+                { id: 'cs-13-3', code: '13.3', title: 'Floating-point numbers', desc: "Two's complement mantissa & exponent, normalisation, underflow/overflow, rounding errors" }
+              ]},
+              { id: 'cs-14', title: '14. Communication and internet technologies', subtopics: [
+                { id: 'cs-14-1', code: '14.1', title: 'Protocols', desc: 'TCP/IP 4-layer stack, HTTP/HTTPS, FTP, POP3, IMAP, SMTP, BitTorrent P2P' },
+                { id: 'cs-14-2', code: '14.2', title: 'Circuit switching and packet switching', desc: 'Principles, routing, packet contents, pros/cons' }
+              ]},
+              { id: 'cs-15', title: '15. Hardware and virtual machines', subtopics: [
+                { id: 'cs-15-1', code: '15.1', title: 'Processors, parallel processing & VMs', desc: "RISC vs CISC, pipelining, Flynn's taxonomy (SISD/SIMD/MISD/MIMD), virtual machines" },
+                { id: 'cs-15-2', code: '15.2', title: 'Boolean algebra & logic circuits', desc: "Half/full adder, SR & JK flip-flops, Boolean laws, De Morgan's theorem, Karnaugh maps (K-maps)" }
+              ]},
+              { id: 'cs-16', title: '16. System software', subtopics: [
+                { id: 'cs-16-1', code: '16.1', title: 'Purposes of an operating system', desc: 'Paging, segmentation, virtual memory, thrashing, process states, scheduling & interrupts' },
+                { id: 'cs-16-2', code: '16.2', title: 'Translation software', desc: 'Compilers vs interpreters, lexical/syntax analysis, code generation & optimisation, BNF & syntax diagrams, Reverse Polish Notation (RPN)' }
+              ]},
+              { id: 'cs-17', title: '17. Security', subtopics: [
+                { id: 'cs-17-1', code: '17.1', title: 'Encryption, protocols & digital certificates', desc: 'Symmetric vs asymmetric encryption, quantum cryptography concepts, TLS/SSL handshake, digital signatures & certificates' }
+              ]},
+              { id: 'cs-18', title: '18. Artificial Intelligence (AI)', subtopics: [
+                { id: 'cs-18-1', code: '18.1', title: 'Artificial Intelligence', desc: "Graphs for AI, Dijkstra's & A* algorithms, neural networks, deep learning, supervised/unsupervised/reinforcement learning, backpropagation & regression" }
+              ]}
+            ]
+          },
+          {
+            id: 'P34',
+            label: 'Paper 3 & 4 Practical (Topics 19–20)',
+            badge: 'Paper 3 & 4 Practical',
+            topics: [
+              { id: 'cs-19', title: '19. Computational thinking and problem-solving', subtopics: [
+                { id: 'cs-19-1', code: '19.1', title: 'Algorithms', desc: 'Linear & binary search, bubble & insertion sort, ADTs (stack, queue, linked list, binary tree, hash table, graph), Big O time & space complexity' },
+                { id: 'cs-19-2', code: '19.2', title: 'Recursion', desc: 'Base case, general case, unwinding, tracing recursive calls, stack frames & compiler handling' }
+              ]},
+              { id: 'cs-20', title: '20. Further programming', subtopics: [
+                { id: 'cs-20-1', code: '20.1', title: 'Programming paradigms', desc: 'Low-level, imperative/procedural, OOP (encapsulation, inheritance, polymorphism, getters/setters), declarative (Prolog facts/rules/queries)' },
+                { id: 'cs-20-2', code: '20.2', title: 'File processing & exception handling', desc: 'Text & random/binary file handling, record I/O, structured exception handling (try/catch/finally)' }
+              ]}
+            ]
+          }
+        ]
+      }
+    };
+
+    /* Quick lookup indexes */
+    const TOPIC_INDEX = {};
+    const SUBTOPIC_INDEX = {};
+    Object.entries(SYLLABUS).forEach(([subj, sData]) => {
+      sData.papers.forEach(p => {
+        p.topics.forEach(t => {
+          TOPIC_INDEX[t.id] = { ...t, subject: subj, paperId: p.id, paperBadge: p.badge, paperLabel: p.label };
+          t.subtopics.forEach(st => {
+            SUBTOPIC_INDEX[st.id] = { ...st, topicId: t.id, topicTitle: t.title, subject: subj, paperId: p.id, paperBadge: p.badge };
+          });
+        });
+      });
+    });
+
+    /* =====================================================================
+       3. STATE & SAFE STORAGE
+       ===================================================================== */
+    function defaultState() {
+      return {
+        tasks: [],
+        blocks: [],
+        syllabusStatus: {},
+        exams: [],
+        activeMatPapers: ['P4', 'P5', 'P6'],
+        settings: {
+          theme: 'light',
+          textSize: 'standard',
+          font: 'standard',
+          reduceMotion: false
+        }
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const def = defaultState();
+        return {
+          tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+          blocks: Array.isArray(parsed.blocks) ? parsed.blocks : [],
+          syllabusStatus: parsed.syllabusStatus && typeof parsed.syllabusStatus === 'object' ? parsed.syllabusStatus : {},
+          exams: Array.isArray(parsed.exams) ? parsed.exams : [],
+          activeMatPapers: Array.isArray(parsed.activeMatPapers) ? parsed.activeMatPapers : ['P4', 'P5', 'P6'],
+          settings: { ...def.settings, ...(parsed.settings || {}) }
+        };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    let ui = {
+      activeTab: 'calendar',
+      currentMonthIdx: 0, // Dec 2026
+      selectedDate: TODAY_ISO,
+      calFilter: 'all',
+      dayMode: 'timeline',
+      full24: false,
+      sylSubject: 'ALL',
+      sylSearch: '',
+      sylStatus: 'ALL',
+      expandedTopics: new Set(['phy-12', 'mat-3-1', 'cs-13']),
+      lastTriggerEl: null,
+      blockCategory: 'BRK',
+      blockScope: 'time'
+    };
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Storage unavailable — changes kept for this session only.');
+      }
+    }
+
+    /* =====================================================================
+       4. UTILITIES (ESCAPING, DATES, TIME, CONFLICTS)
+       ===================================================================== */
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function uid(prefix = 'id') {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function clampDate(iso) {
+      if (iso < MIN_DATE) return MIN_DATE;
+      if (iso > MAX_DATE) return MAX_DATE;
+      return iso;
+    }
+
+    function parseISO(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function toISO(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function addDays(iso, n) {
+      const d = parseISO(iso);
+      d.setDate(d.getDate() + n);
+      return toISO(d);
+    }
+
+    function formatDateLong(iso) {
+      return parseISO(iso).toLocaleDateString('en-GB', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+    }
+
+    function formatDateShort(iso) {
+      return parseISO(iso).toLocaleDateString('en-GB', {
+        day: 'numeric', month: 'short'
+      });
+    }
+
+    function daysBetween(isoA, isoB) {
+      const a = parseISO(isoA);
+      const b = parseISO(isoB);
+      return Math.round((b - a) / 86400000);
+    }
+
+    function timeToMins(t) {
+      if (!t || !t.includes(':')) return 0;
+      const [h, m] = t.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function minsToTime(mins) {
+      const clamped = Math.max(0, Math.min(23 * 60 + 59, mins));
+      const h = String(Math.floor(clamped / 60)).padStart(2, '0');
+      const m = String(clamped % 60).padStart(2, '0');
+      return `${h}:${m}`;
+    }
+
+    function formatDuration(mins) {
+      if (mins <= 0) return '0m';
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h && m) return `${h}h ${m}m`;
+      if (h) return `${h}h`;
+      return `${m}m`;
+    }
+
+    function isExamWindow(iso) {
+      return iso >= EXAM_WIN_START && iso <= EXAM_WIN_END;
+    }
+
+    function getItemsForDate(iso) {
+      const tasks = state.tasks.filter(t => t.date === iso).map(t => ({ ...t, kind: 'task' }));
+      const blocks = state.blocks.filter(b => b.date === iso).map(b => ({ ...b, kind: 'block' }));
+      return [...tasks, ...blocks].sort((a, b) => {
+        if (a.allDay && !b.allDay) return -1;
+        if (!a.allDay && b.allDay) return 1;
+        return timeToMins(a.startTime) - timeToMins(b.startTime);
+      });
+    }
+
+    function getConflicts(items) {
+      const timed = items.filter(it => !it.allDay && it.startTime && it.endTime);
+      const pairs = [];
+      const conflictIds = new Set();
+      for (let i = 0; i < timed.length; i++) {
+        for (let j = i + 1; j < timed.length; j++) {
+          const a = timed[i], b = timed[j];
+          const sA = timeToMins(a.startTime), eA = timeToMins(a.endTime);
+          const sB = timeToMins(b.startTime), eB = timeToMins(b.endTime);
+          if (sA < eB && sB < eA) {
+            pairs.push([a, b]);
+            conflictIds.add(a.id);
+            conflictIds.add(b.id);
+          }
+        }
+      }
+      return { pairs, conflictIds };
+    }
+
+    function getTaskDisplayTitle(task) {
+      const topic = TOPIC_INDEX[task.topicId];
+      if (task.subtopicIds && task.subtopicIds.length === 1 && SUBTOPIC_INDEX[task.subtopicIds[0]]) {
+        const st = SUBTOPIC_INDEX[task.subtopicIds[0]];
+        return `${st.code} ${st.title}`;
+      }
+      if (task.subtopicIds && task.subtopicIds.length > 1) {
+        return `${topic ? topic.title : 'Study Session'} (${task.subtopicIds.length} subtopics)`;
+      }
+      return topic ? topic.title : (task.note || 'Study Session');
+    }
+
+    function getActivePapers(subject) {
+      const s = SYLLABUS[subject];
+      if (!s) return [];
+      if (subject !== 'MAT') return s.papers;
+      return s.papers.filter(p => p.id === 'P3' || state.activeMatPapers.includes(p.id));
+    }
+
+    function announce(msg) {
+      const el = document.getElementById('sr-announcer');
+      if (el) {
+        el.textContent = '';
+        setTimeout(() => { el.textContent = msg; }, 25);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.hidden = false;
+      announce(msg);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 3200);
+    }
+
+    /* =====================================================================
+       5. ACCESSIBILITY SETTINGS & COUNTDOWN
+       ===================================================================== */
+    function applySettings() {
+      const root = document.documentElement;
+      root.dataset.theme = state.settings.theme;
+      root.dataset.textsize = state.settings.textSize;
+      root.dataset.font = state.settings.font;
+      root.dataset.motion = state.settings.reduceMotion ? 'reduced' : 'normal';
+
+      document.querySelectorAll('[data-set-theme]').forEach(b => {
+        b.setAttribute('aria-pressed', String(b.dataset.setTheme === state.settings.theme));
+      });
+      document.querySelectorAll('[data-set-size]').forEach(b => {
+        b.setAttribute('aria-pressed', String(b.dataset.setSize === state.settings.textSize));
+      });
+      document.querySelectorAll('[data-set-font]').forEach(b => {
+        b.setAttribute('aria-pressed', String(b.dataset.setFont === state.settings.font));
+      });
+      document.getElementById('toggle-reduce-motion').checked = !!state.settings.reduceMotion;
+    }
+
+    function updateCountdown() {
+      const sortedExams = [...state.exams].filter(e => e.date >= TODAY_ISO).sort((a, b) => a.date.localeCompare(b.date));
+      const daysEl = document.getElementById('countdown-days');
+      const labelEl = document.getElementById('countdown-label');
+      if (sortedExams.length > 0) {
+        const next = sortedExams[0];
+        const d = Math.max(0, daysBetween(TODAY_ISO, next.date));
+        daysEl.textContent = d;
+        labelEl.textContent = d === 1 ? `Day to ${next.label}` : `Days to ${next.label}`;
+      } else {
+        const d = Math.max(0, daysBetween(TODAY_ISO, EXAM_WIN_START));
+        daysEl.textContent = d;
+        labelEl.textContent = 'Days to May 2027';
+      }
+    }
+
+    /* =====================================================================
+       6. TABS & NAVIGATION
+       ===================================================================== */
+    function switchTab(tabName) {
+      ui.activeTab = tabName;
+      const map = {
+        calendar: 'tab-calendar',
+        day: 'tab-day',
+        syllabuses: 'tab-syllabuses',
+        progress: 'tab-progress'
+      };
+      document.querySelectorAll('[role="tab"]').forEach(btn => {
+        const active = btn.id === map[tabName];
+        btn.setAttribute('aria-selected', String(active));
+        btn.tabIndex = active ? 0 : -1;
+      });
+      document.querySelectorAll('[role="tabpanel"]').forEach(panel => {
+        panel.hidden = panel.id !== `panel-${tabName}`;
+      });
+      renderActiveTab();
+      announce(`Switched to ${tabName} view`);
+    }
+
+    function selectDate(iso, syncMonth = true) {
+      const clamped = clampDate(iso);
+      ui.selectedDate = clamped;
+      if (syncMonth) {
+        const key = clamped.slice(0, 7);
+        const idx = MONTHS.findIndex(m => m.key === key);
+        if (idx !== -1) ui.currentMonthIdx = idx;
+      }
+      renderActiveTab();
+    }
+
+    function renderActiveTab() {
+      updateCountdown();
+      if (ui.activeTab === 'calendar') renderCalendar();
+      else if (ui.activeTab === 'day') renderDayView();
+      else if (ui.activeTab === 'syllabuses') renderSyllabuses();
+      else if (ui.activeTab === 'progress') renderProgress();
+    }
+
+    /* =====================================================================
+       7. CALENDAR RENDERING
+       ===================================================================== */
+    function renderCalendar() {
+      const m = MONTHS[ui.currentMonthIdx];
+      document.getElementById('select-month').value = String(ui.currentMonthIdx);
+      document.getElementById('btn-prev-month').disabled = ui.currentMonthIdx === 0;
+      document.getElementById('btn-next-month').disabled = ui.currentMonthIdx === MONTHS.length - 1;
+      document.getElementById('input-jump-date').value = ui.selectedDate;
+
+      document.querySelectorAll('[data-cal-filter]').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.calFilter === ui.calFilter));
+      });
+
+      const firstDay = new Date(m.year, m.month, 1);
+      const lastDay = new Date(m.year, m.month + 1, 0);
+      const offset = (firstDay.getDay() + 6) % 7; // Mon=0..Sun=6
+      const totalDays = lastDay.getDate();
+
+      let monthStudyMins = 0;
+      let monthTaskCount = 0;
+      let html = '';
+
+      for (let i = 0; i < offset; i++) {
+        html += `<div class="cal-cell is-empty" aria-hidden="true"></div>`;
+      }
+
+      for (let d = 1; d <= totalDays; d++) {
+        const iso = `${m.year}-${String(m.month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const rawItems = getItemsForDate(iso);
+        const dayTasks = rawItems.filter(it => it.kind === 'task');
+        monthTaskCount += dayTasks.length;
+        const studyMins = dayTasks.reduce((sum, t) => sum + Math.max(0, timeToMins(t.endTime) - timeToMins(t.startTime)), 0);
+        monthStudyMins += studyMins;
+
+        const filtered = rawItems.filter(it => {
+          if (ui.calFilter === 'all') return true;
+          if (ui.calFilter === 'BLOCKS') return it.kind === 'block';
+          return it.kind === 'task' && it.subject === ui.calFilter;
+        });
+
+        const wholeBusy = rawItems.find(it => it.kind === 'block' && it.allDay);
+        const pinnedExams = state.exams.filter(e => e.date === iso);
+        const isToday = iso === TODAY_ISO;
+        const isSel = iso === ui.selectedDate;
+        const inExamWin = isExamWindow(iso);
+
+        const classes = ['cal-cell'];
+        if (isToday) classes.push('is-today');
+        if (isSel) classes.push('is-selected');
+        if (inExamWin) classes.push('is-exam-window');
+
+        const blockCount = rawItems.filter(it => it.kind === 'block').length;
+        const ariaParts = [formatDateLong(iso)];
+        if (inExamWin) ariaParts.push('May/June Exam Window');
+        if (pinnedExams.length) ariaParts.push(`Exam: ${pinnedExams.map(e => e.label).join(', ')}`);
+        if (wholeBusy) ariaParts.push(`Whole day ${wholeBusy.category === 'BRK' ? 'break' : 'busy'}: ${wholeBusy.title}`);
+        ariaParts.push(`${dayTasks.length} study task${dayTasks.length === 1 ? '' : 's'}`);
+        if (blockCount) ariaParts.push(`${blockCount} break or busy block${blockCount === 1 ? '' : 's'}`);
+
+        const visibleItems = filtered.filter(it => !it.allDay).slice(0, 3);
+        const moreCount = Math.max(0, filtered.filter(it => !it.allDay).length - 3);
+
+        html += `<button type="button" class="${classes.join(' ')}" data-date="${iso}" aria-label="${esc(ariaParts.join('. '))}">`;
+        html += `<div class="cal-cell-head">
+          <span class="cal-day-num">${d}</span>
+          ${studyMins > 0 ? `<span class="cal-hours">${formatDuration(studyMins)}</span>` : (inExamWin && !pinnedExams.length ? `<span class="cal-exam-tag">Exam</span>` : '')}
+        </div>`;
+
+        pinnedExams.forEach(ex => {
+          html += `<div class="cal-pinned-exam">★ ${esc(ex.label)}</div>`;
+        });
+        if (wholeBusy) {
+          html += `<div class="cal-whole-busy">${esc(wholeBusy.category === 'BRK' ? 'BRK' : 'BUSY')}: ${esc(wholeBusy.title)}</div>`;
+        }
+        visibleItems.forEach(it => {
+          if (it.kind === 'task') {
+            const cls = SUBJECT_META[it.subject].cls;
+            html += `<div class="cal-pill cal-pill-${cls} ${it.completed ? 'is-done' : ''}"><span>${esc(it.startTime)}</span> <span>${esc(SUBJECT_META[it.subject].badge)}</span></div>`;
+          } else {
+            const cls = it.category === 'BRK' ? 'brk' : 'busy';
+            html += `<div class="cal-pill cal-pill-${cls}"><span>${esc(it.startTime)}</span> <span>${esc(it.title)}</span></div>`;
+          }
+        });
+        if (moreCount > 0) {
+          html += `<div class="cal-more">+${moreCount} more</div>`;
+        }
+        if (rawItems.length > 0) {
+          html += `<div class="cal-mobile-dots" aria-hidden="true">`;
+          rawItems.slice(0, 5).forEach(it => {
+            const dCls = it.kind === 'task' ? SUBJECT_META[it.subject].cls : (it.category === 'BRK' ? 'brk' : 'busy');
+            html += `<span class="dot dot-${dCls}"></span>`;
+          });
+          html += `</div>`;
+        }
+        html += `</button>`;
+      }
+
+      const trailing = (7 - ((offset + totalDays) % 7)) % 7;
+      for (let i = 0; i < trailing; i++) {
+        html += `<div class="cal-cell is-empty" aria-hidden="true"></div>`;
+      }
+
+      document.getElementById('cal-grid').innerHTML = html;
+      document.getElementById('cal-month-summary').textContent =
+        `${monthTaskCount} study task${monthTaskCount === 1 ? '' : 's'} · ${formatDuration(monthStudyMins)} planned`;
+
+      renderSnapshot();
+    }
+
+    function renderSnapshot() {
+      const iso = ui.selectedDate;
+      const items = getItemsForDate(iso);
+      const tasks = items.filter(it => it.kind === 'task');
+      const breaks = items.filter(it => it.kind === 'block' && it.category === 'BRK' && !it.allDay);
+      const studyMins = tasks.reduce((s, t) => s + Math.max(0, timeToMins(t.endTime) - timeToMins(t.startTime)), 0);
+      const breakMins = breaks.reduce((s, b) => s + Math.max(0, timeToMins(b.endTime) - timeToMins(b.startTime)), 0);
+      const doneCount = tasks.filter(t => t.completed).length;
+      const { pairs, conflictIds } = getConflicts(items);
+      const pinnedExams = state.exams.filter(e => e.date === iso);
+
+      let html = `
+        <div class="snapshot-head">
+          <div>
+            <h2 style="font-size:1.05rem; font-weight:800;">${esc(formatDateLong(iso))}</h2>
+            <p style="font-size:0.78rem; color:var(--text-muted);">${iso === TODAY_ISO ? 'Today · ' : ''}${isExamWindow(iso) ? 'May/June 2027 Exam Window' : 'Revision & Study Day'}</p>
+          </div>
+          <div style="display:flex; gap:0.25rem;">
+            <button type="button" class="btn btn-icon btn-sm" id="snap-prev-day" aria-label="Previous day">&larr;</button>
+            <button type="button" class="btn btn-icon btn-sm" id="snap-next-day" aria-label="Next day">&rarr;</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-sm" id="snap-open-day" style="width:100%;">Open Full Day View &rarr;</button>
+
+        <div class="snapshot-stats">
+          <div class="stat-mini"><span class="val">${formatDuration(studyMins)}</span><span class="lbl">Study</span></div>
+          <div class="stat-mini"><span class="val">${formatDuration(breakMins)}</span><span class="lbl">Breaks</span></div>
+          <div class="stat-mini"><span class="val">${doneCount}/${tasks.length}</span><span class="lbl">Done</span></div>
+        </div>
+
+        <div class="snapshot-actions" style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" id="snap-add-task">+ Study Task</button>
+          <button type="button" class="btn btn-sm" id="snap-add-block">+ Break / Busy</button>
+        </div>
+      `;
+
+      if (pinnedExams.length) {
+        pinnedExams.forEach(ex => {
+          html += `<div class="cal-pinned-exam" style="padding:0.45rem 0.65rem; font-size:0.82rem;">★ Exam: ${esc(ex.label)}${ex.time ? ` at ${esc(ex.time)}` : ''}</div>`;
+        });
+      }
+
+      if (pairs.length > 0) {
+        html += `<div class="conflict-banner">${ICONS.WARN} <span>${pairs.length} time overlap${pairs.length > 1 ? 's' : ''} detected on this day. Adjust times to avoid clashes.</span></div>`;
+      }
+
+      if (items.length === 0) {
+        html += `
+          <div class="empty-state">
+            <p style="font-size:0.88rem; font-weight:600;">No tasks or breaks scheduled yet.</p>
+            <button type="button" class="btn btn-sm" id="snap-load-sample">Load Sample Study Week</button>
+          </div>`;
+      } else {
+        html += `<div class="item-list">`;
+        items.forEach(it => {
+          html += renderItemCard(it, conflictIds.has(it.id));
+        });
+        html += `</div>`;
+      }
+
+      document.getElementById('day-snapshot').innerHTML = html;
+    }
+
+    function renderItemCard(it, hasConflict) {
+      if (it.kind === 'task') {
+        const meta = SUBJECT_META[it.subject];
+        const topic = TOPIC_INDEX[it.topicId];
+        const dur = formatDuration(Math.max(0, timeToMins(it.endTime) - timeToMins(it.startTime)));
+        return `
+          <article class="item-card type-${meta.cls} ${it.completed ? 'is-done' : ''}">
+            <div class="item-top">
+              <div>
+                <div class="item-meta" style="margin-bottom:0.2rem;">
+                  <span class="badge badge-${meta.cls}">${ICONS[it.subject]} ${meta.badge}</span>
+                  ${topic ? `<span class="badge badge-paper">${esc(topic.paperBadge)}</span>` : ''}
+                  ${hasConflict ? `<span class="badge" style="background:var(--danger-bg); color:var(--danger); border-color:var(--danger-border);">${ICONS.WARN} Overlap</span>` : ''}
+                </div>
+                <div class="item-title">${esc(getTaskDisplayTitle(it))}</div>
+              </div>
+            </div>
+            <div class="item-meta">
+              <strong>${esc(it.startTime)}–${esc(it.endTime)}</strong> (${dur}) &middot; ${esc(it.sessionType || 'Study')}
+            </div>
+            ${it.note ? `<div style="font-size:0.8rem; color:var(--text-muted);">${esc(it.note)}</div>` : ''}
+            <div class="item-actions">
+              <label class="check-label" style="font-size:0.8rem; min-height:32px; margin-right:auto;">
+                <input type="checkbox" data-toggle-task="${esc(it.id)}" ${it.completed ? 'checked' : ''}>
+                ${it.completed ? 'Done' : 'Complete'}
+              </label>
+              <button type="button" class="btn btn-sm" data-edit-task="${esc(it.id)}">Edit</button>
+              <button type="button" class="btn btn-danger btn-sm" data-del-task="${esc(it.id)}">Delete</button>
+            </div>
+          </article>`;
+      } else {
+        const isBrk = it.category === 'BRK';
+        const cls = isBrk ? 'brk' : 'busy';
+        const timeStr = it.allDay ? 'Whole Day' : `${it.startTime}–${it.endTime}`;
+        return `
+          <article class="item-card type-${cls}">
+            <div class="item-meta" style="margin-bottom:0.15rem;">
+              <span class="badge badge-${cls}">${ICONS[it.category]} ${isBrk ? 'BRK' : 'BUSY'}</span>
+              ${it.seriesId ? `<span class="badge badge-paper">Recurring</span>` : ''}
+              ${hasConflict ? `<span class="badge" style="background:var(--danger-bg); color:var(--danger); border-color:var(--danger-border);">${ICONS.WARN} Overlap</span>` : ''}
+            </div>
+            <div class="item-title">${esc(it.title)}</div>
+            <div class="item-meta"><strong>${esc(timeStr)}</strong>${it.notes ? ` &middot; ${esc(it.notes)}` : ''}</div>
+            <div class="item-actions">
+              <button type="button" class="btn btn-sm" data-edit-block="${esc(it.id)}">Edit</button>
+              <button type="button" class="btn btn-danger btn-sm" data-del-block="${esc(it.id)}">Delete</button>
+            </div>
+          </article>`;
+      }
+    }
+
+    /* =====================================================================
+       8. DAY VIEW RENDERING
+       ===================================================================== */
+    function renderDayView() {
+      const iso = ui.selectedDate;
+      document.getElementById('day-view-heading').textContent = formatDateLong(iso);
+      document.getElementById('day-view-sub').textContent =
+        `${iso === TODAY_ISO ? 'Today · ' : ''}${isExamWindow(iso) ? 'May/June 2027 Exam Window' : 'Cambridge A2 Study Day'}`;
+      document.getElementById('day-view-picker').value = iso;
+      document.getElementById('btn-day-prev').disabled = iso <= MIN_DATE;
+      document.getElementById('btn-day-next').disabled = iso >= MAX_DATE;
+
+      const items = getItemsForDate(iso);
+      const tasks = items.filter(i => i.kind === 'task');
+      const brks = items.filter(i => i.kind === 'block' && i.category === 'BRK' && !i.allDay);
+      const busys = items.filter(i => i.kind === 'block' && i.category === 'BUSY' && !i.allDay);
+      const wholeBusy = items.find(i => i.kind === 'block' && i.allDay && i.category === 'BUSY');
+
+      document.getElementById('btn-toggle-whole-busy').textContent = wholeBusy ? 'Remove Whole Day Busy' : 'Mark Whole Day Busy';
+
+      const studyMins = tasks.reduce((s, t) => s + Math.max(0, timeToMins(t.endTime) - timeToMins(t.startTime)), 0);
+      const brkMins = brks.reduce((s, b) => s + Math.max(0, timeToMins(b.endTime) - timeToMins(b.startTime)), 0);
+      const busyMins = busys.reduce((s, b) => s + Math.max(0, timeToMins(b.endTime) - timeToMins(b.startTime)), 0);
+      const done = tasks.filter(t => t.completed).length;
+
+      document.getElementById('day-metrics').innerHTML = `
+        <div class="metric-card"><div class="val">${formatDuration(studyMins)}</div><div class="lbl">Planned Study</div></div>
+        <div class="metric-card"><div class="val">${formatDuration(brkMins)}</div><div class="lbl">Break Time</div></div>
+        <div class="metric-card"><div class="val">${formatDuration(busyMins)}</div><div class="lbl">Busy Time</div></div>
+        <div class="metric-card"><div class="val">${done}/${tasks.length}</div><div class="lbl">Completed Tasks</div></div>
+      `;
+
+      const { pairs, conflictIds } = getConflicts(items);
+      document.getElementById('day-conflict-area').innerHTML = pairs.length
+        ? `<div class="conflict-banner">${ICONS.WARN} <span>${pairs.length} time overlap${pairs.length > 1 ? 's' : ''} detected on this day. Overlapping items are placed side-by-side and outlined.</span></div>`
+        : '';
+
+      const allDayItems = items.filter(i => i.allDay);
+      document.getElementById('day-allday-area').innerHTML = allDayItems.length
+        ? `<div class="allday-strip"><strong>All Day:</strong> ${allDayItems.map(b =>
+            `<span class="badge badge-${b.category === 'BRK' ? 'brk' : 'busy'}">${ICONS[b.category]} ${esc(b.title)}</span>
+             <button type="button" class="btn btn-sm" data-edit-block="${esc(b.id)}">Edit</button>`
+          ).join(' ')}</div>`
+        : '';
+
+      document.getElementById('btn-mode-timeline').setAttribute('aria-pressed', String(ui.dayMode === 'timeline'));
+      document.getElementById('btn-mode-agenda').setAttribute('aria-pressed', String(ui.dayMode === 'agenda'));
+      document.getElementById('wrap-full24').hidden = ui.dayMode !== 'timeline';
+      document.getElementById('day-timeline-view').hidden = ui.dayMode !== 'timeline';
+      document.getElementById('day-agenda-view').hidden = ui.dayMode !== 'agenda';
+
+      if (ui.dayMode === 'timeline') {
+        const startHour = ui.full24 ? 0 : 6;
+        const endHour = 24;
+        const totalHours = endHour - startHour;
+        let hoursHtml = '';
+        let slotsHtml = '';
+        for (let h = startHour; h < endHour; h++) {
+          const hh = String(h).padStart(2, '0');
+          hoursHtml += `<div class="timeline-hour-label">${hh}:00</div>`;
+          slotsHtml += `<button type="button" class="timeline-slot" data-slot-hour="${h}" aria-label="Add study task at ${hh}:00">+ Add task at ${hh}:00</button>`;
+        }
+
+        const timed = items.filter(it => !it.allDay && it.startTime && it.endTime);
+        // Simple lane assignment for overlapping blocks
+        const lanes = [];
+        const laidOut = timed.map(it => {
+          const s = timeToMins(it.startTime);
+          const e = Math.max(s + 20, timeToMins(it.endTime));
+          let lane = lanes.findIndex(end => end <= s);
+          if (lane === -1) { lane = lanes.length; lanes.push(e); }
+          else { lanes[lane] = e; }
+          return { it, s, e, lane };
+        });
+        const maxLanes = Math.max(1, lanes.length);
+
+        let evHtml = '';
+        laidOut.forEach(({ it, s, e, lane }) => {
+          const minMins = startHour * 60;
+          if (e <= minMins) return;
+          const top = Math.max(0, s - minMins);
+          const height = Math.max(28, e - Math.max(s, minMins));
+          const widthPct = 100 / maxLanes;
+          const leftPct = lane * widthPct;
+          const isTask = it.kind === 'task';
+          const cls = isTask ? SUBJECT_META[it.subject].cls : (it.category === 'BRK' ? 'brk' : 'busy');
+          const title = isTask ? getTaskDisplayTitle(it) : it.title;
+          const conflictCls = conflictIds.has(it.id) ? 'has-conflict' : '';
+
+          evHtml += `
+            <button type="button" class="timeline-event type-${cls} ${conflictCls}"
+              style="top:${top}px; height:${height}px; left:calc(${leftPct}% + 4px); width:calc(${widthPct}% - 8px);"
+              data-${isTask ? 'edit-task' : 'edit-block'}="${esc(it.id)}">
+              <div style="font-weight:800; display:flex; align-items:center; gap:0.25rem;">
+                ${ICONS[isTask ? it.subject : it.category]}
+                <span>${esc(it.startTime)}–${esc(it.endTime)}</span>
+                ${conflictIds.has(it.id) ? '<span>⚠ Overlap</span>' : ''}
+              </div>
+              <div style="font-weight:700;">${esc(title)}</div>
+            </button>`;
+        });
+
+        document.getElementById('day-timeline-view').innerHTML = `
+          <div class="timeline-grid" style="height:${totalHours * 60}px;">
+            <div class="timeline-hours">${hoursHtml}</div>
+            <div class="timeline-canvas">${slotsHtml}${evHtml}</div>
+          </div>`;
+      } else {
+        if (items.length === 0) {
+          document.getElementById('day-agenda-view').innerHTML = `<div class="empty-state"><p>Nothing scheduled for this day.</p></div>`;
+        } else {
+          document.getElementById('day-agenda-view').innerHTML = `<div class="item-list">${items.map(it => renderItemCard(it, conflictIds.has(it.id))).join('')}</div>`;
+        }
+      }
+    }
+
+    /* =====================================================================
+       9. SYLLABUSES RENDERING
+       ===================================================================== */
+    function renderSyllabuses() {
+      document.querySelectorAll('[data-syl-subj]').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.sylSubj === ui.sylSubject));
+      });
+      document.querySelectorAll('[data-mat-paper]').forEach(cb => {
+        cb.checked = state.activeMatPapers.includes(cb.dataset.matPaper);
+      });
+
+      const q = ui.sylSearch.trim().toLowerCase();
+      const subjects = ui.sylSubject === 'ALL' ? ['PHY', 'MAT', 'CS'] : [ui.sylSubject];
+      let html = '';
+
+      subjects.forEach(subj => {
+        const meta = SUBJECT_META[subj];
+        const papers = getActivePapers(subj);
+        let subjHtml = '';
+
+        papers.forEach(paper => {
+          paper.topics.forEach(topic => {
+            const matchingSubs = topic.subtopics.filter(st => {
+              const stStatus = state.syllabusStatus[st.id] || 'not-started';
+              if (ui.sylStatus !== 'ALL' && stStatus !== ui.sylStatus) return false;
+              if (!q) return true;
+              return `${st.code} ${st.title} ${st.desc} ${topic.title} ${paper.badge}`.toLowerCase().includes(q);
+            });
+            if (matchingSubs.length === 0) return;
+
+            const total = topic.subtopics.length;
+            const cConf = topic.subtopics.filter(s => (state.syllabusStatus[s.id] || 'not-started') === 'confident').length;
+            const cProg = topic.subtopics.filter(s => (state.syllabusStatus[s.id] || 'not-started') === 'in-progress').length;
+            const cRev  = topic.subtopics.filter(s => (state.syllabusStatus[s.id] || 'not-started') === 'needs-revision').length;
+            const expanded = ui.expandedTopics.has(topic.id) || q.length > 0;
+
+            subjHtml += `
+              <div class="topic-acc">
+                <div class="topic-acc-head">
+                  <button type="button" class="topic-acc-btn" data-toggle-topic="${topic.id}" aria-expanded="${expanded}" aria-controls="body-${topic.id}">
+                    <svg class="icon-sm topic-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                    <span class="badge badge-paper">${esc(paper.badge)}</span>
+                    <span>${esc(topic.title)}</span>
+                    <span style="margin-left:auto; font-size:0.78rem; color:var(--text-muted); font-weight:600;">${cConf}/${total} Confident</span>
+                  </button>
+                  <button type="button" class="btn btn-sm" data-schedule-topic="${topic.id}">+ Schedule Topic</button>
+                </div>
+                <div id="body-${topic.id}" class="topic-acc-body" ${expanded ? '' : 'hidden'}>
+                  <div class="progress-bar" aria-hidden="true" style="height:6px; margin-bottom:0.25rem;">
+                    <div class="pb-conf" style="width:${(cConf/total)*100}%"></div>
+                    <div class="pb-prog" style="width:${(cProg/total)*100}%"></div>
+                    <div class="pb-rev" style="width:${(cRev/total)*100}%"></div>
+                  </div>`;
+
+            matchingSubs.forEach(st => {
+              const stStatus = state.syllabusStatus[st.id] || 'not-started';
+              const linked = state.tasks.filter(t => (t.subtopicIds || []).includes(st.id)).sort((a, b) => a.date.localeCompare(b.date));
+              const nextTask = linked.find(t => t.date >= TODAY_ISO) || linked[0];
+
+              subjHtml += `
+                <div class="subtopic-row">
+                  <div>
+                    <div class="subtopic-title"><code>${esc(st.code)}</code> ${esc(st.title)}</div>
+                    <div class="subtopic-desc">${esc(st.desc)}</div>
+                    ${linked.length > 0 ? `<div style="margin-top:0.35rem;">
+                      <button type="button" class="chip" data-jump-date="${esc(nextTask.date)}" style="min-height:28px; font-size:0.74rem;">
+                        Scheduled &times;${linked.length} &middot; Next: ${formatDateShort(nextTask.date)}
+                      </button>
+                    </div>` : ''}
+                  </div>
+                  <div class="subtopic-actions">
+                    <label for="st-${st.id}" class="sr-only">Status for ${esc(st.code)} ${esc(st.title)}</label>
+                    <select id="st-${st.id}" class="status-select" data-status-sub="${st.id}">
+                      <option value="not-started" ${stStatus === 'not-started' ? 'selected' : ''}>Not Started</option>
+                      <option value="in-progress" ${stStatus === 'in-progress' ? 'selected' : ''}>In Progress</option>
+                      <option value="needs-revision" ${stStatus === 'needs-revision' ? 'selected' : ''}>Needs Revision</option>
+                      <option value="confident" ${stStatus === 'confident' ? 'selected' : ''}>Confident</option>
+                    </select>
+                    <button type="button" class="btn btn-primary btn-sm" data-schedule-sub="${st.id}">+ Schedule</button>
+                  </div>
+                </div>`;
+            });
+
+            subjHtml += `</div></div>`;
+          });
+        });
+
+        if (subjHtml) {
+          html += `
+            <section class="syl-subject-section">
+              <div class="syl-subject-header">
+                <h2 style="font-size:1.2rem; font-weight:800; display:flex; align-items:center; gap:0.5rem;">
+                  <span class="badge badge-${meta.cls}">${ICONS[subj]} ${meta.badge}</span>
+                  ${esc(meta.name)}
+                </h2>
+              </div>
+              ${subjHtml}
+            </section>`;
+        }
+      });
+
+      document.getElementById('syl-content').innerHTML = html || `<div class="empty-state"><p>No matching topics or subtopics found.</p></div>`;
+    }
+
+    /* =====================================================================
+       10. PROGRESS & DATA RENDERING
+       ===================================================================== */
+    function renderProgress() {
+      let cardsHtml = '';
+      ['PHY', 'MAT', 'CS'].forEach(subj => {
+        const meta = SUBJECT_META[subj];
+        const subs = [];
+        getActivePapers(subj).forEach(p => p.topics.forEach(t => t.subtopics.forEach(st => subs.push(st))));
+        const total = subs.length || 1;
+        const cConf = subs.filter(s => (state.syllabusStatus[s.id] || 'not-started') === 'confident').length;
+        const cProg = subs.filter(s => (state.syllabusStatus[s.id] || 'not-started') === 'in-progress').length;
+        const cRev  = subs.filter(s => (state.syllabusStatus[s.id] || 'not-started') === 'needs-revision').length;
+        const cNot  = total - cConf - cProg - cRev;
+
+        const sTasks = state.tasks.filter(t => t.subject === subj);
+        const plannedMins = sTasks.reduce((sum, t) => sum + Math.max(0, timeToMins(t.endTime) - timeToMins(t.startTime)), 0);
+        const doneMins = sTasks.filter(t => t.completed).reduce((sum, t) => sum + Math.max(0, timeToMins(t.endTime) - timeToMins(t.startTime)), 0);
+
+        cardsHtml += `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+              <h2 style="font-size:1rem; font-weight:800;">${esc(meta.name)}</h2>
+              <span class="badge badge-${meta.cls}">${ICONS[subj]} ${meta.badge}</span>
+            </div>
+            <div class="progress-bar" aria-label="${esc(meta.name)} progress">
+              <div class="pb-conf" style="width:${(cConf/total)*100}%"></div>
+              <div class="pb-prog" style="width:${(cProg/total)*100}%"></div>
+              <div class="pb-rev" style="width:${(cRev/total)*100}%"></div>
+            </div>
+            <div class="stat-row"><span>Confident: <strong>${cConf}</strong></span><span>In Progress: <strong>${cProg}</strong></span></div>
+            <div class="stat-row"><span>Needs Revision: <strong>${cRev}</strong></span><span>Not Started: <strong>${cNot}</strong></span></div>
+            <div class="stat-row" style="border-top:1px solid var(--border); padding-top:0.45rem; margin-top:0.55rem;">
+              <span>Planned: <strong>${formatDuration(plannedMins)}</strong></span>
+              <span>Completed: <strong>${formatDuration(doneMins)}</strong></span>
+            </div>
+          </div>`;
+      });
+      document.getElementById('prog-subject-cards').innerHTML = cardsHtml;
+
+      // Upcoming 14 days
+      const end14 = addDays(TODAY_ISO, 14);
+      const upcoming = state.tasks
+        .filter(t => t.date >= TODAY_ISO && t.date <= end14)
+        .sort((a, b) => a.date.localeCompare(b.date) || timeToMins(a.startTime) - timeToMins(b.startTime));
+      document.getElementById('prog-upcoming-list').innerHTML = upcoming.length
+        ? `<div class="item-list">${upcoming.slice(0, 12).map(t => `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; padding:0.45rem 0; border-bottom:1px solid var(--border); font-size:0.86rem;">
+              <div>
+                <span class="badge badge-${SUBJECT_META[t.subject].cls}">${SUBJECT_META[t.subject].badge}</span>
+                <strong>${formatDateShort(t.date)}</strong> ${esc(t.startTime)} &mdash; ${esc(getTaskDisplayTitle(t))}
+              </div>
+              <button type="button" class="btn btn-sm" data-jump-date="${esc(t.date)}">Open</button>
+            </div>`).join('')}</div>`
+        : `<p style="font-size:0.86rem; color:var(--text-muted);">No study tasks scheduled in the next 14 days.</p>`;
+
+      // Exam Dates
+      const sortedExams = [...state.exams].sort((a, b) => a.date.localeCompare(b.date));
+      document.getElementById('prog-exam-list').innerHTML = sortedExams.length
+        ? `<div class="item-list">${sortedExams.map(ex => `
+            <div class="item-card" style="border-left-color:var(--exam-border);">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                <div>
+                  <div class="item-title">★ ${esc(ex.label)}</div>
+                  <div class="item-meta">${esc(formatDateLong(ex.date))}${ex.time ? ` at ${esc(ex.time)}` : ''}</div>
+                </div>
+                <div style="display:flex; gap:0.35rem;">
+                  <button type="button" class="btn btn-sm" data-jump-date="${esc(ex.date)}">View</button>
+                  <button type="button" class="btn btn-danger btn-sm" data-del-exam="${esc(ex.id)}">Delete</button>
+                </div>
+              </div>
+            </div>`).join('')}</div>`
+        : `<p style="font-size:0.86rem; color:var(--text-muted);">No exam dates pinned yet. Countdown defaults to May 1, 2027.</p>`;
+    }
+
+    /* =====================================================================
+       11. ACCESSIBLE MODAL HELPERS (FOCUS TRAP + ESC + RETURN FOCUS)
+       ===================================================================== */
+    function openModal(id) {
+      ui.lastTriggerEl = document.activeElement;
+      const backdrop = document.getElementById(id);
+      backdrop.hidden = false;
+      const focusable = backdrop.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (focusable.length) setTimeout(() => focusable[0].focus(), 10);
+    }
+
+    function closeModal(id) {
+      const backdrop = document.getElementById(id);
+      if (!backdrop || backdrop.hidden) return;
+      backdrop.hidden = true;
+      if (ui.lastTriggerEl && typeof ui.lastTriggerEl.focus === 'function') {
+        ui.lastTriggerEl.focus();
+      }
+    }
+
+    function showConfirm(title, message, buttons) {
+      document.getElementById('modal-confirm-title').textContent = title;
+      document.getElementById('modal-confirm-message').textContent = message;
+      const actions = document.getElementById('modal-confirm-actions');
+      actions.innerHTML = '';
+      buttons.forEach(btn => {
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = `btn ${btn.cls || ''}`;
+        el.textContent = btn.label;
+        el.addEventListener('click', () => {
+          closeModal('modal-confirm-backdrop');
+          if (btn.onClick) btn.onClick();
+        });
+        actions.appendChild(el);
+      });
+      openModal('modal-confirm-backdrop');
+    }
+
+    /* =====================================================================
+       12. STUDY TASK MODAL LOGIC
+       ===================================================================== */
+    function populateTaskSubjectSelect() {
+      const sel = document.getElementById('task-subject');
+      sel.innerHTML = Object.entries(SUBJECT_META).map(([k, v]) => `<option value="${k}">${esc(v.name)}</option>`).join('');
+    }
+
+    function populateTaskPaperSelect(subject, selectedPaperId) {
+      const papers = getActivePapers(subject);
+      const sel = document.getElementById('task-paper');
+      sel.innerHTML = papers.map(p => `<option value="${p.id}">${esc(p.label)}</option>`).join('');
+      if (selectedPaperId && papers.some(p => p.id === selectedPaperId)) sel.value = selectedPaperId;
+      populateTaskTopicSelect(subject, sel.value);
+    }
+
+    function populateTaskTopicSelect(subject, paperId, selectedTopicId) {
+      const papers = getActivePapers(subject);
+      const paper = papers.find(p => p.id === paperId) || papers[0];
+      const sel = document.getElementById('task-topic');
+      sel.innerHTML = paper ? paper.topics.map(t => `<option value="${t.id}">${esc(t.title)}</option>`).join('') : '';
+      if (selectedTopicId) sel.value = selectedTopicId;
+      populateTaskSubtopics(sel.value, []);
+    }
+
+    function populateTaskSubtopics(topicId, checkedIds = []) {
+      const topic = TOPIC_INDEX[topicId];
+      const wrap = document.getElementById('task-subtopics-list');
+      if (!topic) { wrap.innerHTML = ''; return; }
+      wrap.innerHTML = topic.subtopics.map(st => `
+        <label class="check-label" style="font-size:0.84rem;">
+          <input type="checkbox" name="task-sub" value="${st.id}" ${checkedIds.includes(st.id) ? 'checked' : ''}>
+          <span><code>${esc(st.code)}</code> ${esc(st.title)}</span>
+        </label>`).join('');
+    }
+
+    function checkTaskModalConflict() {
+      const id = document.getElementById('task-id').value;
+      const date = document.getElementById('task-date').value;
+      const start = document.getElementById('task-start').value;
+      const end = document.getElementById('task-end').value;
+      const warn = document.getElementById('task-conflict-warning');
+      if (!date || !start || !end || timeToMins(end) <= timeToMins(start)) {
+        warn.hidden = true; return;
+      }
+      const s = timeToMins(start), e = timeToMins(end);
+      const clashes = getItemsForDate(date).filter(it => {
+        if (it.id === id) return false;
+        if (it.allDay) return true;
+        return s < timeToMins(it.endTime) && timeToMins(it.startTime) < e;
+      });
+      if (clashes.length) {
+        const names = clashes.map(c => c.kind === 'task' ? `${getTaskDisplayTitle(c)} (${c.startTime}–${c.endTime})` : `${c.title} (${c.allDay ? 'Whole Day' : `${c.startTime}–${c.endTime}`})`);
+        warn.innerHTML = `${ICONS.WARN} <span>Time overlap with: ${esc(names.join(', '))}. You can still save if intentional.</span>`;
+        warn.hidden = false;
+      } else {
+        warn.hidden = true;
+      }
+    }
+
+    function openTaskModal(opts = {}) {
+      document.getElementById('task-form-error').hidden = true;
+      populateTaskSubjectSelect();
+      const editing = opts.taskId ? state.tasks.find(t => t.id === opts.taskId) : null;
+      document.getElementById('modal-task-title').textContent = editing ? 'Edit Study Task' : 'Add Study Task';
+      document.getElementById('btn-task-delete').hidden = !editing;
+      document.getElementById('btn-task-duplicate').hidden = !editing;
+
+      if (editing) {
+        document.getElementById('task-id').value = editing.id;
+        document.getElementById('task-date').value = editing.date;
+        document.getElementById('task-session-type').value = editing.sessionType || 'Learn / Notes';
+        document.getElementById('task-subject').value = editing.subject;
+        populateTaskPaperSelect(editing.subject, TOPIC_INDEX[editing.topicId]?.paperId);
+        populateTaskTopicSelect(editing.subject, document.getElementById('task-paper').value, editing.topicId);
+        populateTaskSubtopics(editing.topicId, editing.subtopicIds || []);
+        document.getElementById('task-note').value = editing.note || '';
+        document.getElementById('task-start').value = editing.startTime;
+        document.getElementById('task-end').value = editing.endTime;
+      } else {
+        document.getElementById('task-id').value = '';
+        document.getElementById('task-date').value = opts.date || ui.selectedDate;
+        document.getElementById('task-session-type').value = 'Learn / Notes';
+        const subj = opts.subject || 'PHY';
+        document.getElementById('task-subject').value = subj;
+        populateTaskPaperSelect(subj, opts.paperId);
+        populateTaskTopicSelect(subj, document.getElementById('task-paper').value, opts.topicId);
+        populateTaskSubtopics(document.getElementById('task-topic').value, opts.subtopicIds || []);
+        document.getElementById('task-note').value = '';
+        document.getElementById('task-start').value = opts.startTime || '16:00';
+        document.getElementById('task-end').value = opts.endTime || '17:00';
+      }
+      checkTaskModalConflict();
+      openModal('modal-task-backdrop');
+    }
+
+    /* =====================================================================
+       13. BREAK / BUSY MODAL LOGIC
+       ===================================================================== */
+    function setBlockCategoryUI(cat) {
+      ui.blockCategory = cat;
+      document.getElementById('block-cat-brk').setAttribute('aria-pressed', String(cat === 'BRK'));
+      document.getElementById('block-cat-busy').setAttribute('aria-pressed', String(cat === 'BUSY'));
+    }
+
+    function setBlockScopeUI(scope) {
+      ui.blockScope = scope;
+      document.getElementById('block-scope-time').setAttribute('aria-pressed', String(scope === 'time'));
+      document.getElementById('block-scope-allday').setAttribute('aria-pressed', String(scope === 'allday'));
+      document.getElementById('block-time-fields').hidden = scope === 'allday';
+    }
+
+    function openBlockModal(opts = {}) {
+      document.getElementById('block-form-error').hidden = true;
+      document.getElementById('block-conflict-warning').hidden = true;
+      const editing = opts.blockId ? state.blocks.find(b => b.id === opts.blockId) : null;
+      document.getElementById('modal-block-title').textContent = editing ? 'Edit Break / Busy Time' : 'Add Break / Busy Time';
+      document.getElementById('btn-block-delete').hidden = !editing;
+      document.getElementById('block-repeat-wrap').hidden = !!editing;
+
+      if (editing) {
+        document.getElementById('block-id').value = editing.id;
+        document.getElementById('block-series-id').value = editing.seriesId || '';
+        setBlockCategoryUI(editing.category);
+        document.getElementById('block-title').value = editing.title;
+        document.getElementById('block-date').value = editing.date;
+        setBlockScopeUI(editing.allDay ? 'allday' : 'time');
+        document.getElementById('block-start').value = editing.startTime || '13:00';
+        document.getElementById('block-end').value = editing.endTime || '14:00';
+        document.getElementById('block-notes').value = editing.notes || '';
+      } else {
+        document.getElementById('block-id').value = '';
+        document.getElementById('block-series-id').value = '';
+        setBlockCategoryUI(opts.category || 'BRK');
+        document.getElementById('block-title').value = '';
+        document.getElementById('block-date').value = opts.date || ui.selectedDate;
+        setBlockScopeUI(opts.allDay ? 'allday' : 'time');
+        document.getElementById('block-start').value = '13:00';
+        document.getElementById('block-end').value = '14:00';
+        document.getElementById('block-repeat').value = 'none';
+        document.getElementById('block-dow-wrap').hidden = true;
+        document.getElementById('block-until-wrap').hidden = true;
+        document.getElementById('block-notes').value = '';
+      }
+      openModal('modal-block-backdrop');
+    }
+
+    function deleteBlockWithPrompt(blockId) {
+      const b = state.blocks.find(x => x.id === blockId);
+      if (!b) return;
+      if (b.seriesId) {
+        showConfirm('Delete Recurring Block', `"${b.title}" is part of a recurring series. What would you like to delete?`, [
+          { label: 'Cancel' },
+          { label: 'Only this occurrence', cls: 'btn-danger', onClick: () => {
+            state.blocks = state.blocks.filter(x => x.id !== blockId);
+            saveState(); renderActiveTab(); showToast('Deleted single occurrence.');
+          }},
+          { label: 'Entire series', cls: 'btn-danger', onClick: () => {
+            state.blocks = state.blocks.filter(x => x.seriesId !== b.seriesId);
+            saveState(); renderActiveTab(); showToast('Deleted entire recurring series.');
+          }}
+        ]);
+      } else {
+        state.blocks = state.blocks.filter(x => x.id !== blockId);
+        saveState(); renderActiveTab(); showToast(`Deleted "${b.title}".`);
+      }
+    }
+
+    /* =====================================================================
+       14. SAMPLE STUDY WEEK
+       ===================================================================== */
+    function loadSampleWeek() {
+      const d0 = ui.selectedDate;
+      const sampleTasks = [
+        { date: d0, subject: 'PHY', topicId: 'phy-12', subtopicIds: ['phy-12-1', 'phy-12-2'], startTime: '15:00', endTime: '16:30', sessionType: 'Learn / Notes', note: 'Derive centripetal force examples' },
+        { date: d0, subject: 'MAT', topicId: 'mat-3-1', subtopicIds: ['mat-3-1-1', 'mat-3-1-3'], startTime: '18:00', endTime: '19:30', sessionType: 'Practice Questions', note: 'Exercise 1A & partial fractions' },
+        { date: addDays(d0, 1), subject: 'CS', topicId: 'cs-13', subtopicIds: ['cs-13-3'], startTime: '16:00', endTime: '17:30', sessionType: 'Past Paper', note: 'Floating-point normalisation Qs' },
+        { date: addDays(d0, 2), subject: 'PHY', topicId: 'phy-13', subtopicIds: ['phy-13-2', 'phy-13-4'], startTime: '14:30', endTime: '16:00', sessionType: 'Revision / Review', note: 'Geostationary orbit calculations' },
+        { date: addDays(d0, 3), subject: 'MAT', topicId: 'mat-3-4', subtopicIds: ['mat-3-4-2', 'mat-3-4-3'], startTime: '17:00', endTime: '18:30', sessionType: 'Practice Questions', note: 'Implicit differentiation drills' }
+      ];
+      sampleTasks.forEach(t => {
+        if (t.date <= MAX_DATE) {
+          state.tasks.push({ id: uid('task'), completed: false, ...t });
+        }
+      });
+      state.blocks.push({ id: uid('blk'), category: 'BRK', title: 'Dinner & Rest', date: d0, allDay: false, startTime: '19:30', endTime: '20:30', notes: '' });
+      saveState();
+      renderActiveTab();
+      showToast('Loaded sample study week.');
+    }
+
+    /* =====================================================================
+       15. EVENT BINDING
+       ===================================================================== */
+    function init() {
+      // Populate month dropdown
+      const monthSel = document.getElementById('select-month');
+      monthSel.innerHTML = MONTHS.map((m, i) => `<option value="${i}">${m.label}</option>`).join('');
+
+      // Add icons to legend
+      document.getElementById('legend-phy').innerHTML = `${ICONS.PHY} PHY Physics`;
+      document.getElementById('legend-mat').innerHTML = `${ICONS.MAT} MAT Maths`;
+      document.getElementById('legend-cs').innerHTML = `${ICONS.CS} CS Computer Science`;
+      document.getElementById('legend-brk').innerHTML = `${ICONS.BRK} BRK Break`;
+      document.getElementById('legend-busy').innerHTML = `${ICONS.BUSY} BUSY Busy`;
+
+      applySettings();
+      renderActiveTab();
+
+      // Header buttons
+      document.getElementById('btn-header-add-task').addEventListener('click', () => openTaskModal());
+      document.getElementById('btn-header-add-block').addEventListener('click', () => openBlockModal());
+
+      // Accessibility popover
+      const a11yBtn = document.getElementById('btn-a11y-toggle');
+      const a11yPop = document.getElementById('a11y-popover');
+      a11yBtn.addEventListener('click', () => {
+        const open = a11yPop.hidden;
+        a11yPop.hidden = !open;
+        a11yBtn.setAttribute('aria-expanded', String(open));
+      });
+      a11yPop.addEventListener('click', e => {
+        const t = e.target.closest('[data-set-theme]');
+        if (t) { state.settings.theme = t.dataset.setTheme; saveState(); applySettings(); showToast(`Theme: ${t.textContent}`); }
+        const s = e.target.closest('[data-set-size]');
+        if (s) { state.settings.textSize = s.dataset.setSize; saveState(); applySettings(); showToast(`Text size: ${s.textContent}`); }
+        const f = e.target.closest('[data-set-font]');
+        if (f) { state.settings.font = f.dataset.setFont; saveState(); applySettings(); showToast(`Font: ${f.textContent}`); }
+      });
+      document.getElementById('toggle-reduce-motion').addEventListener('change', e => {
+        state.settings.reduceMotion = e.target.checked;
+        saveState(); applySettings();
+      });
+
+      // Tabs + Arrow key navigation
+      const tabBtns = [...document.querySelectorAll('[role="tab"]')];
+      const tabOrder = ['calendar', 'day', 'syllabuses', 'progress'];
+      tabBtns.forEach((btn, idx) => {
+        btn.addEventListener('click', () => switchTab(tabOrder[idx]));
+        btn.addEventListener('keydown', e => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const next = e.key === 'ArrowRight' ? (idx + 1) % tabOrder.length : (idx - 1 + tabOrder.length) % tabOrder.length;
+            tabBtns[next].focus();
+            switchTab(tabOrder[next]);
+          }
+        });
+      });
+
+      // Calendar toolbar
+      document.getElementById('btn-prev-month').addEventListener('click', () => {
+        if (ui.currentMonthIdx > 0) { ui.currentMonthIdx--; renderCalendar(); announce(MONTHS[ui.currentMonthIdx].label); }
+      });
+      document.getElementById('btn-next-month').addEventListener('click', () => {
+        if (ui.currentMonthIdx < MONTHS.length - 1) { ui.currentMonthIdx++; renderCalendar(); announce(MONTHS[ui.currentMonthIdx].label); }
+      });
+      monthSel.addEventListener('change', e => { ui.currentMonthIdx = Number(e.target.value); renderCalendar(); });
+      document.getElementById('btn-jump-today').addEventListener('click', () => { selectDate(TODAY_ISO); announce('Jumped to Today, December 30, 2026'); });
+      document.getElementById('input-jump-date').addEventListener('change', e => { if (e.target.value) selectDate(e.target.value); });
+      document.querySelectorAll('[data-cal-filter]').forEach(btn => {
+        btn.addEventListener('click', () => { ui.calFilter = btn.dataset.calFilter; renderCalendar(); });
+      });
+
+      // Day view controls
+      document.getElementById('btn-day-prev').addEventListener('click', () => selectDate(addDays(ui.selectedDate, -1)));
+      document.getElementById('btn-day-next').addEventListener('click', () => selectDate(addDays(ui.selectedDate, 1)));
+      document.getElementById('btn-day-today').addEventListener('click', () => selectDate(TODAY_ISO));
+      document.getElementById('day-view-picker').addEventListener('change', e => { if (e.target.value) selectDate(e.target.value); });
+      document.getElementById('btn-day-add-task').addEventListener('click', () => openTaskModal({ date: ui.selectedDate }));
+      document.getElementById('btn-day-add-block').addEventListener('click', () => openBlockModal({ date: ui.selectedDate }));
+      document.getElementById('btn-mode-timeline').addEventListener('click', () => { ui.dayMode = 'timeline'; renderDayView(); });
+      document.getElementById('btn-mode-agenda').addEventListener('click', () => { ui.dayMode = 'agenda'; renderDayView(); });
+      document.getElementById('toggle-full24').addEventListener('change', e => { ui.full24 = e.target.checked; renderDayView(); });
+      document.getElementById('btn-toggle-whole-busy').addEventListener('click', () => {
+        const existing = state.blocks.find(b => b.date === ui.selectedDate && b.allDay && b.category === 'BUSY');
+        if (existing) {
+          state.blocks = state.blocks.filter(b => b.id !== existing.id);
+          showToast('Removed Whole Day Busy.');
+        } else {
+          state.blocks.push({ id: uid('blk'), category: 'BUSY', title: 'Unavailable / Busy Day', date: ui.selectedDate, allDay: true, startTime: '', endTime: '', notes: '' });
+          showToast('Marked whole day as Busy.');
+        }
+        saveState(); renderDayView();
+      });
+
+      // Syllabus controls
+      document.querySelectorAll('[data-syl-subj]').forEach(btn => {
+        btn.addEventListener('click', () => { ui.sylSubject = btn.dataset.sylSubj; renderSyllabuses(); });
+      });
+      document.querySelectorAll('[data-mat-paper]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const p = cb.dataset.matPaper;
+          if (cb.checked && !state.activeMatPapers.includes(p)) state.activeMatPapers.push(p);
+          else if (!cb.checked) state.activeMatPapers = state.activeMatPapers.filter(x => x !== p);
+          saveState(); renderSyllabuses(); renderProgress();
+        });
+      });
+      document.getElementById('syl-search').addEventListener('input', e => { ui.sylSearch = e.target.value; renderSyllabuses(); });
+      document.getElementById('syl-status-filter').addEventListener('change', e => { ui.sylStatus = e.target.value; renderSyllabuses(); });
+      document.getElementById('btn-syl-expand-all').addEventListener('click', () => {
+        Object.keys(TOPIC_INDEX).forEach(id => ui.expandedTopics.add(id));
+        renderSyllabuses();
+      });
+      document.getElementById('btn-syl-collapse-all').addEventListener('click', () => {
+        ui.expandedTopics.clear();
+        renderSyllabuses();
+      });
+
+      // Progress & Data buttons
+      document.getElementById('btn-add-exam').addEventListener('click', () => {
+        document.getElementById('exam-id').value = '';
+        document.getElementById('exam-label').value = '';
+        document.getElementById('exam-date').value = '2027-05-12';
+        document.getElementById('exam-time').value = '14:00';
+        document.getElementById('exam-form-error').hidden = true;
+        openModal('modal-exam-backdrop');
+      });
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+      document.getElementById('btn-load-sample').addEventListener('click', loadSampleWeek);
+      document.getElementById('btn-reset-all').addEventListener('click', () => {
+        showConfirm('Reset All Data', 'This will permanently delete all scheduled tasks, breaks, busy days, syllabus statuses, and pinned exam dates.', [
+          { label: 'Cancel' },
+          { label: 'Reset Everything', cls: 'btn-danger', onClick: () => {
+            state = defaultState(); saveState(); applySettings(); renderActiveTab(); showToast('All planner data reset.');
+          }}
+        ]);
+      });
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `cie-a2-planner-backup-${TODAY_ISO}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Backup JSON exported.');
+      });
+      document.getElementById('input-import-json').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed || typeof parsed !== 'object') throw new Error('Invalid file');
+            const tCount = Array.isArray(parsed.tasks) ? parsed.tasks.length : 0;
+            const bCount = Array.isArray(parsed.blocks) ? parsed.blocks.length : 0;
+            showConfirm('Import Backup', `Found ${tCount} study task(s) and ${bCount} break/busy block(s). Replace current planner data?`, [
+              { label: 'Cancel' },
+              { label: 'Import Data', cls: 'btn-primary', onClick: () => {
+                const def = defaultState();
+                state = {
+                  tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+                  blocks: Array.isArray(parsed.blocks) ? parsed.blocks : [],
+                  syllabusStatus: parsed.syllabusStatus || {},
+                  exams: Array.isArray(parsed.exams) ? parsed.exams : [],
+                  activeMatPapers: Array.isArray(parsed.activeMatPapers) ? parsed.activeMatPapers : ['P4', 'P5', 'P6'],
+                  settings: { ...def.settings, ...(parsed.settings || {}) }
+                };
+                saveState(); applySettings(); renderActiveTab(); showToast('Backup imported successfully.');
+              }}
+            ]);
+          } catch (err) {
+            showToast('Could not import file — invalid JSON backup.');
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      // Delegated clicks inside <main>
+      document.getElementById('main-content').addEventListener('click', e => {
+        const cell = e.target.closest('.cal-cell[data-date]');
+        if (cell) { selectDate(cell.dataset.date, false); return; }
+
+        if (e.target.id === 'snap-prev-day') { selectDate(addDays(ui.selectedDate, -1)); return; }
+        if (e.target.id === 'snap-next-day') { selectDate(addDays(ui.selectedDate, 1)); return; }
+        if (e.target.id === 'snap-open-day') { switchTab('day'); return; }
+        if (e.target.id === 'snap-add-task') { openTaskModal({ date: ui.selectedDate }); return; }
+        if (e.target.id === 'snap-add-block') { openBlockModal({ date: ui.selectedDate }); return; }
+        if (e.target.id === 'snap-load-sample') { loadSampleWeek(); return; }
+
+        const editTask = e.target.closest('[data-edit-task]');
+        if (editTask) { openTaskModal({ taskId: editTask.dataset.editTask }); return; }
+
+        const delTask = e.target.closest('[data-del-task]');
+        if (delTask) {
+          state.tasks = state.tasks.filter(t => t.id !== delTask.dataset.delTask);
+          saveState(); renderActiveTab(); showToast('Study task deleted.');
+          return;
+        }
+
+        const editBlock = e.target.closest('[data-edit-block]');
+        if (editBlock) { openBlockModal({ blockId: editBlock.dataset.editBlock }); return; }
+
+        const delBlock = e.target.closest('[data-del-block]');
+        if (delBlock) { deleteBlockWithPrompt(delBlock.dataset.delBlock); return; }
+
+        const delExam = e.target.closest('[data-del-exam]');
+        if (delExam) {
+          state.exams = state.exams.filter(x => x.id !== delExam.dataset.delExam);
+          saveState(); renderActiveTab(); showToast('Exam date removed.');
+          return;
+        }
+
+        const slot = e.target.closest('[data-slot-hour]');
+        if (slot) {
+          const h = Number(slot.dataset.slotHour);
+          openTaskModal({ date: ui.selectedDate, startTime: `${String(h).padStart(2, '0')}:00`, endTime: `${String(Math.min(23, h + 1)).padStart(2, '0')}:00` });
+          return;
+        }
+
+        const toggleTopic = e.target.closest('[data-toggle-topic]');
+        if (toggleTopic) {
+          const tid = toggleTopic.dataset.toggleTopic;
+          if (ui.expandedTopics.has(tid)) ui.expandedTopics.delete(tid);
+          else ui.expandedTopics.add(tid);
+          renderSyllabuses();
+          return;
+        }
+
+        const schedSub = e.target.closest('[data-schedule-sub]');
+        if (schedSub) {
+          const st = SUBTOPIC_INDEX[schedSub.dataset.scheduleSub];
+          if (st) openTaskModal({ subject: st.subject, paperId: st.paperId, topicId: st.topicId, subtopicIds: [st.id] });
+          return;
+        }
+
+        const schedTopic = e.target.closest('[data-schedule-topic]');
+        if (schedTopic) {
+          const t = TOPIC_INDEX[schedTopic.dataset.scheduleTopic];
+          if (t) openTaskModal({ subject: t.subject, paperId: t.paperId, topicId: t.id, subtopicIds: t.subtopics.map(s => s.id) });
+          return;
+        }
+
+        const jumpDate = e.target.closest('[data-jump-date]');
+        if (jumpDate) {
+          selectDate(jumpDate.dataset.jumpDate);
+          switchTab('calendar');
+          return;
+        }
+      });
+
+      document.getElementById('main-content').addEventListener('change', e => {
+        const cb = e.target.closest('[data-toggle-task]');
+        if (cb) {
+          const t = state.tasks.find(x => x.id === cb.dataset.toggleTask);
+          if (t) {
+            t.completed = cb.checked;
+            if (t.completed && t.subtopicIds && t.markStatus !== false) {
+              t.subtopicIds.forEach(sid => { state.syllabusStatus[sid] = 'confident'; });
+            }
+            saveState(); renderActiveTab();
+            showToast(t.completed ? 'Task marked complete.' : 'Task marked incomplete.');
+          }
+          return;
+        }
+        const stSel = e.target.closest('[data-status-sub]');
+        if (stSel) {
+          state.syllabusStatus[stSel.dataset.statusSub] = stSel.value;
+          saveState(); renderSyllabuses();
+          showToast(`Status updated to ${STATUS_LABELS[stSel.value]}.`);
+        }
+      });
+
+      // Modal close buttons & Escape
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(bd => {
+        bd.addEventListener('click', e => { if (e.target === bd) closeModal(bd.id); });
+      });
+
+      // Task Modal dynamic fields
+      document.getElementById('task-subject').addEventListener('change', e => populateTaskPaperSelect(e.target.value));
+      document.getElementById('task-paper').addEventListener('change', e => populateTaskTopicSelect(document.getElementById('task-subject').value, e.target.value));
+      document.getElementById('task-topic').addEventListener('change', e => populateTaskSubtopics(e.target.value, []));
+      document.getElementById('btn-task-sub-all').addEventListener('click', () => {
+        document.querySelectorAll('input[name="task-sub"]').forEach(c => { c.checked = true; });
+      });
+      document.getElementById('btn-task-sub-clear').addEventListener('click', () => {
+        document.querySelectorAll('input[name="task-sub"]').forEach(c => { c.checked = false; });
+      });
+      document.getElementById('task-duration-chips').addEventListener('click', e => {
+        const btn = e.target.closest('[data-dur]');
+        if (!btn) return;
+        const start = document.getElementById('task-start').value || '16:00';
+        document.getElementById('task-end').value = minsToTime(timeToMins(start) + Number(btn.dataset.dur));
+        checkTaskModalConflict();
+      });
+      ['task-date', 'task-start', 'task-end'].forEach(id => {
+        document.getElementById(id).addEventListener('change', checkTaskModalConflict);
+      });
+
+      document.getElementById('form-task').addEventListener('submit', e => {
+        e.preventDefault();
+        const err = document.getElementById('task-form-error');
+        const date = clampDate(document.getElementById('task-date').value);
+        const start = document.getElementById('task-start').value;
+        const end = document.getElementById('task-end').value;
+        if (!date || !start || !end || timeToMins(end) <= timeToMins(start)) {
+          err.textContent = 'Please enter a valid date and ensure End Time is after Start Time.';
+          err.hidden = false; return;
+        }
+        const subtopicIds = [...document.querySelectorAll('input[name="task-sub"]:checked')].map(c => c.value);
+        const id = document.getElementById('task-id').value;
+        const markStatus = document.getElementById('task-mark-status').checked;
+        const payload = {
+          id: id || uid('task'),
+          date,
+          subject: document.getElementById('task-subject').value,
+          topicId: document.getElementById('task-topic').value,
+          subtopicIds,
+          note: document.getElementById('task-note').value.trim(),
+          startTime: start,
+          endTime: end,
+          sessionType: document.getElementById('task-session-type').value,
+          markStatus,
+          completed: id ? (state.tasks.find(x => x.id === id)?.completed || false) : false
+        };
+        if (id) {
+          state.tasks = state.tasks.map(t => t.id === id ? payload : t);
+        } else {
+          state.tasks.push(payload);
+        }
+        if (markStatus && subtopicIds.length) {
+          subtopicIds.forEach(sid => {
+            if (!state.syllabusStatus[sid] || state.syllabusStatus[sid] === 'not-started') {
+              state.syllabusStatus[sid] = 'in-progress';
+            }
+          });
+        }
+        saveState();
+        closeModal('modal-task-backdrop');
+        selectDate(date);
+        showToast(id ? 'Study task updated.' : 'Study task added.');
+      });
+
+      document.getElementById('btn-task-delete').addEventListener('click', () => {
+        const id = document.getElementById('task-id').value;
+        if (id) {
+          state.tasks = state.tasks.filter(t => t.id !== id);
+          saveState(); closeModal('modal-task-backdrop'); renderActiveTab(); showToast('Study task deleted.');
+        }
+      });
+      document.getElementById('btn-task-duplicate').addEventListener('click', () => {
+        const id = document.getElementById('task-id').value;
+        const orig = state.tasks.find(t => t.id === id);
+        if (orig) {
+          state.tasks.push({ ...orig, id: uid('task'), completed: false });
+          saveState(); closeModal('modal-task-backdrop'); renderActiveTab(); showToast('Study task duplicated.');
+        }
+      });
+
+      // Block Modal dynamic fields
+      document.getElementById('block-cat-brk').addEventListener('click', () => setBlockCategoryUI('BRK'));
+      document.getElementById('block-cat-busy').addEventListener('click', () => setBlockCategoryUI('BUSY'));
+      document.getElementById('block-scope-time').addEventListener('click', () => setBlockScopeUI('time'));
+      document.getElementById('block-scope-allday').addEventListener('click', () => setBlockScopeUI('allday'));
+      document.getElementById('block-quick-labels').addEventListener('click', e => {
+        const btn = e.target.closest('[data-quick-label]');
+        if (!btn) return;
+        document.getElementById('block-title').value = btn.dataset.quickLabel;
+        setBlockCategoryUI(btn.dataset.quickCat);
+      });
+      document.getElementById('block-duration-chips').addEventListener('click', e => {
+        const btn = e.target.closest('[data-bdur]');
+        if (!btn) return;
+        const s = document.getElementById('block-start').value || '13:00';
+        document.getElementById('block-end').value = minsToTime(timeToMins(s) + Number(btn.dataset.bdur));
+      });
+      document.getElementById('block-repeat').addEventListener('change', e => {
+        const v = e.target.value;
+        document.getElementById('block-dow-wrap').hidden = v !== 'custom';
+        document.getElementById('block-until-wrap').hidden = v === 'none';
+      });
+      document.querySelectorAll('.dow-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.setAttribute('aria-pressed', String(btn.getAttribute('aria-pressed') !== 'true'));
+        });
+      });
+
+      document.getElementById('form-block').addEventListener('submit', e => {
+        e.preventDefault();
+        const err = document.getElementById('block-form-error');
+        const title = document.getElementById('block-title').value.trim();
+        const date = clampDate(document.getElementById('block-date').value);
+        const allDay = ui.blockScope === 'allday';
+        const start = document.getElementById('block-start').value;
+        const end = document.getElementById('block-end').value;
+        if (!title) { err.textContent = 'Please enter a label/title.'; err.hidden = false; return; }
+        if (!allDay && (!start || !end || timeToMins(end) <= timeToMins(start))) {
+          err.textContent = 'Please ensure End Time is after Start Time.'; err.hidden = false; return;
+        }
+        const id = document.getElementById('block-id').value;
+        if (id) {
+          state.blocks = state.blocks.map(b => b.id === id ? {
+            ...b, category: ui.blockCategory, title, date, allDay,
+            startTime: allDay ? '' : start, endTime: allDay ? '' : end,
+            notes: document.getElementById('block-notes').value.trim()
+          } : b);
+          showToast('Block updated.');
+        } else {
+          const repeat = document.getElementById('block-repeat').value;
+          const until = clampDate(document.getElementById('block-until').value || '2027-05-31');
+          const notes = document.getElementById('block-notes').value.trim();
+          if (repeat === 'none') {
+            state.blocks.push({ id: uid('blk'), category: ui.blockCategory, title, date, allDay, startTime: allDay ? '' : start, endTime: allDay ? '' : end, notes });
+            showToast('Break/busy block added.');
+          } else {
+            const seriesId = uid('ser');
+            const customDows = [...document.querySelectorAll('.dow-btn[aria-pressed="true"]')].map(b => Number(b.dataset.dow));
+            let cur = date;
+            let count = 0;
+            while (cur <= until && count < 220) {
+              const dow = parseISO(cur).getDay();
+              const match =
+                (repeat === 'weekdays' && dow >= 1 && dow <= 5) ||
+                (repeat === 'weekends' && (dow === 0 || dow === 6)) ||
+                (repeat === 'custom' && customDows.includes(dow));
+              if (match) {
+                state.blocks.push({ id: uid('blk'), seriesId, category: ui.blockCategory, title, date: cur, allDay, startTime: allDay ? '' : start, endTime: allDay ? '' : end, notes });
+                count++;
+              }
+              cur = addDays(cur, 1);
+            }
+            showToast(`Added ${count} recurring block${count === 1 ? '' : 's'}.`);
+          }
+        }
+        saveState();
+        closeModal('modal-block-backdrop');
+        selectDate(date);
+      });
+
+      document.getElementById('btn-block-delete').addEventListener('click', () => {
+        const id = document.getElementById('block-id').value;
+        closeModal('modal-block-backdrop');
+        if (id) deleteBlockWithPrompt(id);
+      });
+
+      // Exam modal submit
+      document.getElementById('form-exam').addEventListener('submit', e => {
+        e.preventDefault();
+        const label = document.getElementById('exam-label').value.trim();
+        const date = clampDate(document.getElementById('exam-date').value);
+        const time = document.getElementById('exam-time').value;
+        if (!label || !date) {
+          const err = document.getElementById('exam-form-error');
+          err.textContent = 'Please provide an exam label and date.';
+          err.hidden = false; return;
+        }
+        state.exams.push({ id: uid('exam'), label, date, time });
+        saveState(); closeModal('modal-exam-backdrop'); renderActiveTab();
+        showToast(`Pinned exam date: ${label}`);
+      });
+
+      // Global keyboard shortcuts
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          ['modal-task-backdrop', 'modal-block-backdrop', 'modal-exam-backdrop', 'modal-confirm-backdrop'].forEach(closeModal);
+          if (!a11yPop.hidden) { a11yPop.hidden = true; a11yBtn.setAttribute('aria-expanded', 'false'); a11yBtn.focus(); }
+          return;
+        }
+        const tag = (document.activeElement?.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key.toLowerCase() === 'n') { e.preventDefault(); openTaskModal(); }
+        else if (e.key.toLowerCase() === 't') { e.preventDefault(); selectDate(TODAY_ISO); showToast('Jumped to Today (Dec 30, 2026).'); }
+        else if (e.key === '1') switchTab('calendar');
+        else if (e.key === '2') switchTab('day');
+        else if (e.key === '3') switchTab('syllabuses');
+        else if (e.key === '4') switchTab('progress');
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
